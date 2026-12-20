@@ -43,11 +43,13 @@ input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px so
 section.s{padding:clamp(80px,14vh,160px) var(--m) 0}
 h2{font-size:clamp(36px,4.4vw,80px)}
 .offres{margin-top:clamp(30px,5vh,56px);border-bottom:1px solid var(--trait)}
-.offres button{width:100%;text-align:left;display:grid;grid-template-columns:1.1fr 1.5fr auto;gap:6px 4vw;align-items:baseline;padding:24px 0;border-top:1px solid var(--trait)}
+.offres button{width:100%;text-align:left;display:grid;grid-template-columns:1.1fr 1.5fr 8em;gap:6px 4vw;align-items:baseline;padding:24px 0;border-top:1px solid var(--trait)}
 .offres button:hover h3{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
 h3{font-size:clamp(24px,2.1vw,36px)}
 .offres p,.gris{color:#c2c2c2}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500;font-size:clamp(20px,1.5vw,26px);text-align:right}
+.num small{display:block;font-size:16px;font-weight:400;color:#c2c2c2}
+.suivi{max-width:44em;margin-top:24px}
 .contact{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 7vw;padding-bottom:clamp(80px,14vh,150px)!important}
 .g{display:grid;gap:18px;align-content:start;justify-items:start}
 form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -76,19 +78,20 @@ details{width:100%}details p{max-width:52em;margin-bottom:10px}
 </style>
 </head>
 <body>
-<header class="haut"><a href="#styles">Enzo Bouarab, développeur web</a><nav aria-label="Navigation"><a class="opt" href="#styles">Styles</a><a class="opt" href="#offres">Offres</a><a href="#contact">Contact</a></nav></header>
+<header class="haut"><a href="#styles"><span>Enzo Bouarab<span class="opt">, développeur web</span></span></a><nav aria-label="Navigation"><a class="opt" href="#styles">Styles</a><a href="#offres">Tarifs</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section id="styles">
   <div class="titre"><h1>Votre site web, en ligne en 3 jours</h1></div>
   <ul class="mur" id="mur"></ul>
 </section>
 
-<section class="s" id="offres"><h2>Trois façons de travailler</h2>
+<section class="s" id="offres"><h2>Des prix simples</h2>
   <div class="offres">
-    <button type="button" data-type="Site neuf"><h3>Site neuf</h3><p>De une à cinq pages, textes compris, adapté au téléphone.</p><span class="num">3 jours</span></button>
-    <button type="button" data-type="Refonte"><h3>Refonte</h3><p>Votre site actuel redessiné, plus rapide et bien préparé pour Google.</p><span class="num">3 jours</span></button>
-    <button type="button" data-type="Outil sur mesure"><h3>Outil sur mesure</h3><p>Réservation, boutique en ligne, devis ou suivi de commandes.</p><span class="num">1 à 5 jours</span></button>
+    <button type="button" data-type="Site neuf"><h3>Site neuf</h3><p>Textes compris, adapté au téléphone. 490&nbsp;€ pour une page, 890&nbsp;€ jusqu'à cinq pages.</p><span class="num">dès 490&nbsp;€<small>3 jours</small></span></button>
+    <button type="button" data-type="Refonte"><h3>Refonte</h3><p>Votre site actuel redessiné, plus rapide et bien préparé pour Google.</p><span class="num">dès 490&nbsp;€<small>3 jours</small></span></button>
+    <button type="button" data-type="Outil sur mesure"><h3>Outil sur mesure</h3><p>Réservation, boutique en ligne, devis ou suivi de commandes.</p><span class="num">sur devis<small>1 à 5 jours</small></span></button>
   </div>
+  <p class="gris suivi">Prix nets, sans TVA à ajouter. Le devis est gratuit. Si vous le souhaitez, je m'occupe ensuite du site pour 39&nbsp;€ par mois : hébergement, sauvegardes et petites modifications.</p>
 </section>
 
 <section class="s contact" id="contact">
