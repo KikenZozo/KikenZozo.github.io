@@ -6,159 +6,517 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Création de sites web en 3 jours, partout en France et en Europe. Quinze styles à découvrir : restaurant, artisan, hôtel, avocat, boutique en ligne.">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://kikenzozo.github.io/">
-<meta property="og:title" content="Votre site web, en ligne en 3 jours"><meta property="og:description" content="Création de sites web en 3 jours, partout en France et en Europe. Quinze styles à découvrir : restaurant, artisan, hôtel, avocat, boutique en ligne.">
+<meta property="og:title" content="Votre site web, en ligne en 3 jours"><meta property="og:description" content="Création de sites web en 3 jours, partout en France et en Europe. Quinze styles à découvrir.">
 <meta property="og:image" content="https://kikenzozo.github.io/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://kikenzozo.github.io/"><link rel="icon" href="icone.png" type="image/png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://kikenzozo.github.io/"><link rel="icon" href="icone.png" type="image/png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#070708">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Les animations suivent le réglage de l'appareil, sauf si le visiteur a choisi lui-même */
+{
+  const H = document.documentElement; let a = !matchMedia('(prefers-reduced-motion: reduce)').matches, intro = false;
+  try { const c = localStorage.getItem('anim'); if (c) a = c === '1'; intro = a && !sessionStorage.getItem('intro') && !location.hash; sessionStorage.setItem('intro', '1'); } catch {}
+  H.classList.toggle('anim', a); H.classList.toggle('intro', intro);
+  addEventListener('error', e => { if (e instanceof ErrorEvent) H.classList.remove('anim', 'intro'); });
+}
+</script>
 <style>
-:root{color-scheme:dark;--m:clamp(16px,2.2vw,42px);--gris:#a3a3a3;--trait:#ffffff2e}
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{color-scheme:dark;--noir:#070708;--nuit:#0e1117;--carte:#0c0e13;--encre:#f3f4f6;--gris:#a9afba;--porc:#bdcde3;--trait:#ffffff1f;--m:clamp(16px,2.6vw,52px);--h:72px;--e:cubic-bezier(.16,1,.3,1);--d:.08s;--mono:"Geist Mono",ui-monospace,monospace}
+html.intro{--d:.66s}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;background:#0a0a0a}
-body{margin:0;background:#0a0a0a;color:#f5f5f5;font:400 17px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
-h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
-a{color:inherit}
+html{background:var(--noir);scroll-padding-top:calc(var(--h) + 8px);-webkit-text-size-adjust:100%}
+html.anim{scroll-behavior:smooth}
+body{margin:0;color:var(--encre);font:400 17px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-weight:500;letter-spacing:-.045em;line-height:.98}
+em{font-family:Instrument,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
-button{background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.haut{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px var(--m);font-weight:500}
-.haut a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.haut nav{display:flex;gap:clamp(16px,2.2vw,36px)}
-.titre{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 60px;padding:10px var(--m) 20px}
-h1{font-size:clamp(38px,3.7vw,72px)}
-input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #7a7a7a;border-radius:8px;background:#151515;font-weight:400}
-::placeholder{color:#9b9b9b;opacity:1}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--porc);outline-offset:4px;border-radius:6px}
+.mono{font:400 13px/1.4 var(--mono);letter-spacing:-.01em;color:var(--gris)}
+.saut{position:fixed;left:12px;top:-80px;z-index:120;background:#fff;color:#000;padding:12px 18px;border-radius:8px}.saut:focus{top:12px}
 
-.mur{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 14px;padding:0 var(--m)}
-.mur a{display:block;text-decoration:none;transition:opacity .3s}
-.mur img{display:block;width:100%;height:auto;aspect-ratio:1040/611;border-radius:6px;background:#1c1c1c}
-.mur span{display:flex;justify-content:space-between;gap:10px;padding:7px 2px 0;font-size:15px;line-height:1.35}
-.mur b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mur i{font-style:normal;color:var(--gris);white-space:nowrap}
-@media(hover:hover){.mur:hover a:not(:hover){opacity:.38}}
+/* Ambiance */
+.fond{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(#070708,#0a0c11)}
+.fond i{position:absolute;border-radius:50%;width:80vmax;height:80vmax;background:radial-gradient(closest-side,#31435f52,#31435f00)}
+.fond i:nth-child(1){left:-30vmax;top:-42vmax}.fond i:nth-child(2){right:-38vmax;bottom:-44vmax;background:radial-gradient(closest-side,#4a566a3d,#4a566a00)}
+.fond #halo{width:900px;height:900px;left:-450px;top:-450px;background:radial-gradient(closest-side,#bdcde317,#bdcde300);transform:translate3d(70vw,30vh,0)}
+.fond #grain{border-radius:0;inset:-120px;width:auto;height:auto;opacity:.035}
+.anim .fond i:nth-child(1){animation:derive 26s ease-in-out infinite alternate}.anim .fond i:nth-child(2){animation:derive 34s ease-in-out infinite alternate-reverse}
+.anim .fond #grain{animation:grain .9s steps(1) infinite}
+@keyframes derive{to{transform:translate3d(14vmax,12vmax,0) scale(1.15)}}
+@keyframes grain{0%{transform:translate3d(0,0,0)}20%{transform:translate3d(-60px,40px,0)}40%{transform:translate3d(50px,-70px,0)}60%{transform:translate3d(-30px,-50px,0)}80%{transform:translate3d(70px,60px,0)}}
+#avance{position:fixed;inset:0 0 auto;height:1px;background:var(--porc);transform:scaleX(0);transform-origin:0 0;z-index:70}
 
-section.s{padding:clamp(80px,14vh,160px) var(--m) 0}
-h2{font-size:clamp(36px,4.4vw,80px)}
-.offres{margin-top:clamp(30px,5vh,56px);border-bottom:1px solid var(--trait)}
-.offres button{width:100%;text-align:left;display:grid;grid-template-columns:1.1fr 1.5fr 8em;gap:6px 4vw;align-items:baseline;padding:24px 0;border-top:1px solid var(--trait)}
-.offres button:hover h3{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
-h3{font-size:clamp(24px,2.1vw,36px)}
-.offres p,.gris{color:#c2c2c2}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500;font-size:clamp(20px,1.5vw,26px);text-align:right}
-.num small{display:block;font-size:16px;font-weight:400;color:#c2c2c2}
-.suivi{max-width:44em;margin-top:24px}
-.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 7vw;padding-bottom:clamp(80px,14vh,150px)!important}
-.g{display:grid;gap:18px;align-content:start;justify-items:start}
-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-label{display:grid;gap:7px;font-weight:500}
+/* Rideau d'ouverture : il n'arrête ni le clic ni le défilement */
+.rideau{display:none}
+.intro .rideau{display:flex;position:fixed;inset:0;z-index:100;background:var(--nuit);pointer-events:none;align-items:flex-end;justify-content:space-between;padding:var(--m);animation:leve .5s cubic-bezier(.76,0,.24,1) .6s forwards}
+.rideau b{font-weight:500;font-size:clamp(44px,7vw,110px);letter-spacing:-.06em;line-height:.8}.rideau sup,.eb sup{font-size:.42em;letter-spacing:0;vertical-align:top;position:relative;top:.1em;margin-left:.1em}
+.rideau span{font:300 clamp(44px,7vw,110px)/.8 var(--mono);letter-spacing:-.08em;color:var(--porc)}
+@keyframes leve{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+
+/* Boutons */
+.b{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;background:#fff;color:#0a0a0c;font-weight:500;white-space:nowrap;transform:translateZ(0)}
+.b::before{content:"";position:absolute;z-index:-1;left:-20%;top:-60%;width:140%;height:220%;border-radius:50%;background:var(--porc);transform:translateY(80%);transition:transform .6s var(--e)}
+.b.creux{background:#ffffff0d;color:var(--encre);box-shadow:inset 0 0 0 1px #ffffff38}.b.creux::before{background:#fff}
+.b>span{display:inline-flex;gap:10px;transition:transform .5s var(--e)}
+.b:active>span{transform:scale(.95);transition-duration:.06s}
+@media(hover:hover){.b:hover::before{transform:none}.b.creux:hover{color:#0a0a0c}.b:hover .f{transform:translateX(4px)}}
+.f{display:inline-block;transition:transform .5s var(--e)}
+
+/* Révélations */
+.l{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .08em .2em .03em;margin:-.08em -.08em -.2em -.03em}
+.l>span{display:inline-block}
+.anim .hero .l>span{animation:monte 1.1s var(--e) calc(var(--d) + var(--i,0)*.09s) both}
+.anim .hero .app{animation:app 1s var(--e) calc(var(--d) + .28s + var(--i,0)*.08s) both}
+@keyframes monte{from{transform:translate3d(0,118%,0)}}
+@keyframes app{from{opacity:0;transform:translate3d(0,24px,0)}}
+.anim h2 .l>span{transform:translate3d(0,118%,0);transition:transform 1.1s var(--e) calc(var(--i,0)*.09s)}.anim h2.vu .l>span{transform:none}
+.anim .r{opacity:0;transform:translate3d(0,36px,0);transition:opacity .9s var(--e) calc(var(--i,0)*.09s),transform 1.1s var(--e) calc(var(--i,0)*.09s)}.anim .r.vu{opacity:1;transform:none}
+
+/* En-tête */
+.tete{position:sticky;top:0;z-index:60;height:var(--h);padding:0 var(--m);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;background:#07070899;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.marque{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:500;justify-self:start;white-space:nowrap}
+.eb{font-size:22px;font-weight:600;letter-spacing:-.06em;line-height:1}.marque>span:last-child{color:var(--gris)}
+.tete nav{position:relative;display:flex;gap:4px}
+.tete nav a{min-height:44px;padding:0 14px;display:flex;align-items:center;font-size:16px;color:var(--gris);transition:color .3s}.tete nav a:hover,.tete nav a.ici{color:#fff}
+#point{position:absolute;left:-3px;bottom:3px;width:6px;height:6px;border-radius:50%;background:var(--porc);opacity:0;transition:transform .7s var(--e),opacity .3s}
+.tete .d{display:flex;align-items:center;gap:22px;justify-self:end}.tete .b{min-height:44px;padding:0 20px;font-size:16px}
+
+/* Hero */
+.hero{overflow-x:clip;min-height:calc(100svh - var(--h));padding:clamp(20px,3.6svh,44px) var(--m) clamp(20px,3svh,40px);display:flex;flex-direction:column;gap:clamp(18px,3svh,36px)}
+.dispo{display:inline-flex;align-items:center;gap:10px;font-size:16px;color:#dfe4ec}
+.dispo::before{content:"";width:8px;height:8px;border-radius:50%;background:#a9e0bd;flex:none}.anim .dispo::before{animation:pouls 2.4s ease-in-out infinite}@keyframes pouls{50%{opacity:.35;transform:scale(.8)}}
+h1{font-size:clamp(3.2rem,min(7.5vw,14.5svh),7.8rem);line-height:.94;margin-left:-.04em}
+h1 em{font-size:1.1em;line-height:.85;color:var(--porc)}
+.bas{flex:1;display:grid;grid-template-columns:minmax(300px,1fr) 1.35fr;gap:30px 4vw;align-items:end}
+.accroche{display:grid;gap:26px;justify-items:start;padding-bottom:6px}.accroche p{font-size:clamp(18px,1.35vw,23px);line-height:1.42;max-width:26em;color:#d5d9e0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.bouge{display:none;min-height:44px;font-size:16px;color:var(--gris);text-decoration:underline;text-underline-offset:5px}html:not(.anim) .bouge{display:inline-block}
+.eventail{position:relative;align-self:stretch;min-height:clamp(230px,44svh,520px);margin-top:calc(clamp(40px,11svh,130px)*-1);perspective:1500px}
+.eventail>div{position:absolute;left:50%;top:50%;width:min(30vw,66svh,600px);margin-left:calc(min(30vw,66svh,600px)/-2);aspect-ratio:1040/611;translate:0 -50%;will-change:transform}
+.eventail>div:nth-child(1){z-index:1}.eventail>div:nth-child(2){z-index:1}.eventail>div:nth-child(3){z-index:2}
+.eventail a{display:block;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #ffffff2b,0 30px 70px -20px #000}
+.eventail img{aspect-ratio:1040/611}
+
+/* Rubans */
+.rubans{padding:clamp(34px,6vh,70px) 0;display:grid;gap:10px;overflow:hidden;border-block:1px solid #ffffff12}
+.bande{display:flex;width:max-content;white-space:nowrap}.bande p{display:flex;flex:none}
+.bande span{display:inline-flex;align-items:center;font-size:clamp(34px,4.6vw,84px);font-weight:500;letter-spacing:-.045em;line-height:1.1}
+.bande span::after{content:"";width:.16em;height:.16em;border-radius:50%;background:var(--porc);margin:0 .42em}
+.bande.deux span{font-family:Instrument,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--gris)}
+.anim .bande{animation:file 60s linear infinite}.anim .bande.deux{animation-direction:reverse;animation-duration:75s}@keyframes file{to{transform:translate3d(-50%,0,0)}}
+
+/* Sections */
+.s{padding:clamp(90px,17vh,190px) var(--m) 0}
+h2{font-size:clamp(2.7rem,6vw,6.6rem)}h2 em{font-size:1.08em;color:var(--porc)}
+.chapo{color:#c4c9d2;font-size:clamp(17px,1.2vw,20px);max-width:36em}
+.entete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:clamp(28px,5vh,60px)}
+
+/* Cartes à bord lumineux */
+.spot{position:relative;overflow:hidden;border-radius:18px;padding:1px;background:#ffffff1c;isolation:isolate}
+.lum{position:absolute;z-index:-1;left:-320px;top:-320px;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,#dbe7f8,#bdcde300);opacity:0;transition:opacity .5s;pointer-events:none}
+.spot.in .lum{opacity:1}
+.spot>.c{position:relative;height:100%;border-radius:17px;background:#0c0e13e3;overflow:hidden}
+
+/* À la une */
+.une{display:grid;grid-template-columns:2.36fr 1fr;grid-template-rows:1fr 1fr;gap:20px}
+.une>div{perspective:1400px;display:grid}.une>div:first-child{grid-row:1/3}
+.une a{display:grid;will-change:transform}.une .c{display:flex;flex-direction:column}
+.cadre{position:relative;overflow:hidden;flex:1;aspect-ratio:1040/611;background:#14171e}
+.cadre img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 0}
+.une>div:first-child .cadre{flex:none}.une>div:first-child .leg{flex:1}
+.zoom{position:absolute;inset:0;transition:transform 1.2s var(--e)}
+.leg{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;padding:15px 18px 16px}
+.leg b{display:block;font-weight:500;font-size:clamp(19px,1.35vw,25px);letter-spacing:-.03em;line-height:1.2}.leg span span{color:var(--gris);font-size:16px}
+.ouvre{flex:none;white-space:nowrap;font-size:16px;font-weight:500;padding:9px 15px;border-radius:99px;box-shadow:inset 0 0 0 1px #ffffff38;transition:background .4s,color .4s}
+@media(hover:hover){.une a:hover .zoom{transform:scale(1.035)}.une a:hover .ouvre{background:#fff;color:#0a0a0c}}
+
+/* Galerie */
+.outils{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;margin-bottom:clamp(22px,3.4vh,40px)}
+.pilules{display:flex;flex-wrap:wrap;gap:8px}
+.pilules button{position:relative;isolation:isolate;overflow:hidden;min-height:46px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px #ffffff33;font-size:16px;font-weight:500;transition:color .3s}
+.pilules button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:99px;background:#fff;opacity:0;transform:scale(.6);transition:transform .5s var(--e),opacity .25s}
+.pilules button[aria-pressed=true]{color:#0a0a0c}.pilules button[aria-pressed=true]::before{opacity:1;transform:none}
+.pilules small{font:400 13px var(--mono);opacity:.7;margin-left:6px}
+.mur a{display:grid;transition:opacity .4s}
+.mur b{font-weight:500;letter-spacing:-.03em;line-height:1.15}.mur i{font-style:normal;color:var(--gris)}
+.im{position:relative;display:block;overflow:hidden;border-radius:12px;background:#14171e;aspect-ratio:1040/611}
+.im::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#ffffff12 50%,#fff0 70%);transform:translateX(-100%)}
+.anim .im:not(.ok)::before{animation:brille 1.4s linear infinite}@keyframes brille{to{transform:translateX(100%)}}
+.im img{position:relative;height:100%;object-fit:cover;transition:transform 1.1s var(--e)}
+.mur:not(.liste){display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(34px,5vh,58px) clamp(16px,1.5vw,28px)}
+.mur:not(.liste) li{position:relative}
+.mur:not(.liste) a{grid-template-columns:auto 1fr;column-gap:12px;align-content:start}
+.mur:not(.liste) .im{grid-area:1/1/2/3;margin-bottom:14px}
+.mur:not(.liste) .n{grid-area:2/1;padding-top:6px}.mur:not(.liste) b{font-size:clamp(20px,1.45vw,26px);padding-right:150px;grid-area:2/2}.mur:not(.liste) i{grid-area:3/2;font-size:16px}
+.mur:not(.liste) .fl{display:none}
+.ch{position:absolute;right:0;bottom:3px;min-height:44px;padding:0 15px;border-radius:99px;font-size:15px;font-weight:500;box-shadow:inset 0 0 0 1px #ffffff30;transition:background .3s,color .3s}.ch:hover{background:#fff;color:#0a0a0c}
+@media(hover:hover){.mur:has(a:hover) li>a:not(:hover){opacity:.72}.mur:not(.liste) a:hover img{transform:scale(1.03)}}
+.liste{border-bottom:1px solid var(--trait)}
+.liste li{border-top:1px solid var(--trait)}.liste .ch{display:none}
+.liste a{grid-template-columns:clamp(40px,6vw,110px) 1fr auto 1.6em;align-items:center;gap:0 18px;min-height:clamp(72px,10.5vh,116px)}
+.liste b{font-size:clamp(28px,4.3vw,74px);letter-spacing:-.045em;line-height:1.04;padding:.1em 0;transition:transform .7s var(--e)}
+.liste .im{display:none}.liste .fl{font-size:24px;text-align:right;transition:transform .6s var(--e)}
+@media(hover:hover){.liste a:hover b{transform:translate3d(16px,0,0)}.liste a:hover .fl{transform:translate3d(4px,-4px,0)}}
+#vol{position:fixed;left:0;top:0;z-index:55;width:min(34vw,560px);aspect-ratio:1040/611;border-radius:12px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 0 0 1px #ffffff2b,0 40px 90px -20px #000}#vol.on{opacity:1}
+
+/* Méthode */
+.pas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,60px)}
+.pas li{position:relative;padding-top:24px;display:grid;gap:12px;align-content:start}
+.pas li::before,.pas li::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--trait)}.pas li::after{background:var(--porc);transform-origin:0 0}
+.anim .pas li::after{transform:scaleX(0);transition:transform 1.4s var(--e) calc(.2s + var(--i)*.35s)}.anim .pas li.vu::after{transform:none}
+.pas h3{font-size:clamp(28px,2.7vw,46px);margin-top:clamp(14px,5vh,60px)}.pas p:last-child{color:#c4c9d2;max-width:25em}
+.pile{display:grid;grid-template-columns:1fr 1fr;gap:34px clamp(20px,6vw,110px);margin-top:clamp(50px,9vh,100px)}
+.pile h3{font-size:18px;letter-spacing:-.01em;margin-bottom:16px}
+.puces{display:flex;flex-wrap:wrap;gap:8px}.puces li{padding:8px 15px;border-radius:99px;box-shadow:inset 0 0 0 1px #ffffff2b;font-size:16px}
+
+/* Offres */
+.offres{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.offres .c{padding:clamp(22px,2vw,36px);display:flex;flex-direction:column;gap:16px}
+.offres .ht{display:flex;justify-content:space-between;gap:10px;min-height:30px;align-items:center}.badge{font-size:14px;font-weight:500;padding:5px 12px;border-radius:99px;background:var(--porc);color:#0b1018}
+.offres h3{font-size:clamp(28px,2.4vw,42px)}.prix{font-size:clamp(40px,4vw,68px);font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}.prix small{font:400 17px Geist;letter-spacing:0;color:var(--gris);margin-right:8px}
+.offres ul{display:grid;gap:9px;color:#d5d9e0;margin:6px 0 20px}.offres li{display:flex;gap:11px}.offres li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--porc);margin-top:.64em;flex:none}
+.choix{margin-top:auto;display:flex;justify-content:space-between;align-items:center;min-height:54px;border-top:1px solid var(--trait);padding-top:14px;font-weight:500;width:100%}.choix::after{content:"";position:absolute;inset:0;border-radius:17px}.choix:focus-visible{outline:0}.choix:focus-visible::after{outline:2px solid var(--porc);outline-offset:-4px}
+.choix .f{font-size:24px}@media(hover:hover){.offres .c:hover .f{transform:translateX(8px)}}
+.note{margin-top:26px;color:#c4c9d2;max-width:46em}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:50px 7vw;align-items:start}
+.contact h2{font-size:clamp(3rem,6.6vw,7.4rem)}
+.g{display:grid;gap:26px}
+.voies{display:grid;gap:10px;max-width:520px}
+.voie{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;padding:10px 20px;width:100%}.voie span{display:grid}.voie small{font-size:15px;color:var(--gris)}.voie b{font-weight:500;font-size:clamp(17px,1.3vw,20px);overflow-wrap:anywhere}
+.voie:active{transform:scale(.985)}@media(hover:hover){.voie:hover .f{transform:translate3d(3px,-3px,0)}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;align-items:start}
+label{display:grid;gap:8px;font-weight:500;align-content:start;align-items:start;position:relative}
 .tout{grid-column:1/-1}
-textarea{min-height:120px;resize:vertical}
-.b{min-height:52px;padding:0 28px;border-radius:8px;background:#fff;color:#0a0a0a;font-weight:500}
-.b:hover{background:#dcdcdc}
-.l{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;font-weight:500}
-[aria-invalid=true]{border-color:#ff8f80}.err{color:#ff9d90;font-size:15px}
-.tel{display:flex;flex-wrap:wrap;gap:0 24px}
-#merci{display:grid;gap:16px;align-content:start;justify-items:start}
-footer{border-top:1px solid var(--trait);padding:24px var(--m) 30px;font-size:15px;color:#c2c2c2;display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between}
-footer a,summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
-details{width:100%}details p{max-width:52em;margin-bottom:10px}
+input,select,textarea{width:100%;min-height:56px;padding:13px 16px;border:1px solid #767d8a;border-radius:12px;background:#0f1218;font-weight:400;transition:border-color .25s,box-shadow .25s}
+select{appearance:none;padding-right:44px;background:#0f1218 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23bdcde3' stroke-width='1.6'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") right 17px center no-repeat}
+textarea{min-height:140px;resize:vertical;display:block}
+::placeholder{color:#8f96a3;opacity:1}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--porc);box-shadow:0 0 0 4px #bdcde333}
+[aria-invalid=true]{border-color:#ff9a8c}.err{color:#ffaa9e;font-size:15px;font-weight:400;line-height:1.35}
+label::after{content:"";position:absolute;inset:auto -5px -5px;height:66px;border-radius:16px;background:#bdcde340;opacity:0;pointer-events:none}
+.flash::after{animation:flash 1.5s ease-out}@keyframes flash{0%,35%{opacity:1}to{opacity:0}}
+form .b{min-height:62px;font-size:18px}
+#merci{display:grid;gap:18px;justify-items:start}#merci h3{font-size:clamp(30px,3vw,48px)}
+.lien{min-height:44px;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;font-weight:500}
 
-@media(max-width:1180px){.mur{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}.offres button{grid-template-columns:1fr auto}.offres p{grid-column:1/-1;grid-row:2}}
-@media(max-width:640px){
- .mur{grid-template-columns:1fr 1fr;gap:14px 10px}
- .mur li:first-child{grid-column:1/-1}
- .mur span{flex-direction:column;gap:0;font-size:14px}
- .haut .opt{display:none}
- form{grid-template-columns:minmax(0,1fr)}
+/* Pied */
+footer{position:relative;margin-top:clamp(90px,16vh,180px);padding:40px var(--m) 30px;border-top:1px solid #ffffff12;overflow:hidden}
+.colonnes{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 60px;color:#c4c9d2}.colonnes nav{display:flex;flex-wrap:wrap;gap:0 26px}.colonnes nav a,.colonnes button,summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer}.colonnes a:hover,.colonnes button:hover,summary:hover{color:#fff}
+details{color:#c4c9d2;font-size:16px;margin-top:10px}details p{max-width:56em;margin:0 0 10px}
+.geant{font-size:13.5vw;font-weight:600;letter-spacing:-.07em;line-height:.8;white-space:nowrap;color:#bdcde3;opacity:.1;margin:clamp(30px,6vh,70px) 0 -.06em -.05em;user-select:none;will-change:transform}
+
+/* Curseur et message */
+#curseur{display:none}
+@media(hover:hover) and (pointer:fine){.anim #curseur{display:block;position:fixed;left:0;top:0;z-index:90;pointer-events:none}
+ #curseur i,#curseur b{position:absolute;transition:transform .45s var(--e),opacity .25s}
+ #curseur i{width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--porc);transform:scale(.2)}
+ #curseur b{left:0;top:0;translate:-50% -50%;padding:12px 20px;border-radius:99px;background:#fff;color:#0a0a0c;font-weight:500;font-size:16px;white-space:nowrap;opacity:0;transform:scale(.3)}
+ #curseur.bouton i{transform:scale(1.5);opacity:.22}#curseur.voir i{transform:scale(0);opacity:0}#curseur.voir b{opacity:1;transform:none}#curseur.cache{opacity:0}}
+#toast{position:fixed;left:50%;top:calc(var(--h) + 18px);z-index:95;translate:-50% 0;padding:15px 26px;border-radius:99px;background:#fff;color:#0a0a0c;font-weight:500;pointer-events:none;opacity:0;clip-path:inset(0 46% round 99px);transform:translate3d(0,-20px,0);transition:clip-path .6s var(--e),transform .5s var(--e),opacity .25s;max-width:calc(100vw - 32px);text-align:center}#toast.on{opacity:1;clip-path:inset(0 0 round 99px);transform:none}
+
+@media(max-width:1180px){.tete{grid-template-columns:auto 1fr auto}.tete nav{justify-self:center}.tete .d .mono,.marque>span:last-child{display:none}}
+@media(max-width:1000px){
+ .mur:not(.liste){grid-template-columns:1fr 1fr}
+ .une{grid-template-columns:1fr 1fr;grid-template-rows:auto}.une>div:first-child{grid-row:auto;grid-column:1/-1}
+ .offres{grid-template-columns:1fr}.offres ul{margin-bottom:8px}
+ .contact{grid-template-columns:minmax(0,1fr)}
+ .bas{grid-template-columns:minmax(0,1fr);align-items:start;align-content:space-between}
+ .eventail{min-height:clamp(230px,34svh,440px);margin-top:0;order:2}.eventail>div{width:min(58vw,480px);margin-left:calc(min(58vw,480px)/-2)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+@media(max-width:700px){
+ :root{--h:64px}body{font-size:17px}
+ .tete{gap:8px}.tete nav{gap:0}.tete nav a{padding:0 9px}.tete nav a:nth-of-type(2),.tete nav a:nth-of-type(4){display:none}.tete .b{padding:0 16px}
+ .mur:not(.liste),.une,.pas,.pile{grid-template-columns:minmax(0,1fr)}.pas h3{margin-top:6px}.pas{gap:40px}
+ .une>div:first-child{grid-column:auto}.leg{flex-wrap:wrap}
+ .liste a{grid-template-columns:84px 1fr auto;padding:12px 0;gap:0 14px}.liste .im{display:block;border-radius:6px;grid-row:1/3}.liste .n{display:none}.liste b{font-size:24px;align-self:end}.liste i{grid-column:2;align-self:start;font-size:16px}.liste .fl{grid-area:1/3/3/4}
+ form{grid-template-columns:minmax(0,1fr)}
+ .eventail{min-height:min(46vw,240px)}
+ .cta{width:100%}.cta .b{flex:1 1 auto}
+}
+@media(max-width:380px){.hero .dispo{font-size:15px;letter-spacing:-.02em;gap:8px}.tete nav a:first-of-type{display:none}}
 </style>
 </head>
 <body>
-<header class="haut"><a href="#styles"><span>Enzo Bouarab<span class="opt">, développeur web</span></span></a><nav aria-label="Navigation"><a class="opt" href="#styles">Styles</a><a href="#offres">Tarifs</a><a href="#contact">Contact</a></nav></header>
+<a class="saut" href="#styles">Aller aux projets</a>
+<div class="fond" aria-hidden="true"><i></i><i></i><i id="halo"></i><i id="grain"></i></div>
+<div class="rideau" aria-hidden="true"><b>EB<sup>©</sup></b><span id="compte">00</span></div>
+<div id="avance" aria-hidden="true"></div>
+
+<header class="tete">
+  <a class="marque" href="#haut" aria-label="EB© Enzo Bouarab, retour en haut"><span class="eb">EB<sup>©</sup></span><span>Enzo Bouarab</span></a>
+  <nav aria-label="Navigation"><a href="#styles">Projets</a><a href="#methode">Méthode</a><a href="#offres">Offres</a><a href="#contact">Contact</a><i id="point" aria-hidden="true"></i></nav>
+  <div class="d"><span class="mono" id="heure"></span><a class="b" href="#contact" data-mag><span>Lancer un projet <span class="f" aria-hidden="true">→</span></span></a></div>
+</header>
+
 <main>
-<section id="styles">
-  <div class="titre"><h1>Votre site web, en ligne en 3 jours</h1></div>
-  <ul class="mur" id="mur"></ul>
-</section>
-
-<section class="s" id="offres"><h2>Des prix simples</h2>
-  <div class="offres">
-    <button type="button" data-type="Site neuf"><h3>Site neuf</h3><p>Textes compris, adapté au téléphone. 490&nbsp;€ pour une page, 890&nbsp;€ jusqu'à cinq pages.</p><span class="num">dès 490&nbsp;€<small>3 jours</small></span></button>
-    <button type="button" data-type="Refonte"><h3>Refonte</h3><p>Votre site actuel redessiné, plus rapide et bien préparé pour Google.</p><span class="num">dès 490&nbsp;€<small>3 jours</small></span></button>
-    <button type="button" data-type="Outil sur mesure"><h3>Outil sur mesure</h3><p>Réservation, boutique en ligne, devis ou suivi de commandes.</p><span class="num">sur devis<small>1 à 5 jours</small></span></button>
+<section class="hero" id="haut">
+  <p class="dispo app" data-dispo>Disponible cette semaine — Var &amp; full remote</p>
+  <h1><span class="l"><span>Votre site web,</span></span> <span class="l" style="--i:1"><span>en ligne</span></span><br><span class="l" style="--i:2"><span>en <em>3 jours</em></span></span></h1>
+  <div class="bas">
+    <div class="accroche">
+      <p class="app" style="--i:1">Je dessine et je code des sites pour les artisans, les commerces et les PME. Choisissez un style, je l'adapte à votre entreprise.</p>
+      <div class="cta app" style="--i:2"><a class="b" href="#styles" data-mag><span>Explorer les 15 univers</span></a><a class="b creux" href="#contact" id="creneau" data-mag><span>Réserver un créneau</span></a></div>
+      <button class="bouge" type="button" data-bascule>Activer les animations</button>
+    </div>
+    <div class="eventail app" style="--i:3" id="eventail">
+      <div><a href="midi-cobalt.html" data-voir="Midi Cobalt"><img src="vues/midi-cobalt.webp" srcset="vues/petit/midi-cobalt.webp 640w, vues/hd/midi-cobalt.webp 1560w" sizes="(max-width:1000px) 58vw, 27vw" width="1040" height="611" alt="Midi Cobalt, restaurant" fetchpriority="high"></a></div>
+      <div><a href="ligne-sud.html" data-voir="Ligne Sud"><img src="vues/ligne-sud.webp" srcset="vues/petit/ligne-sud.webp 640w, vues/hd/ligne-sud.webp 1560w" sizes="(max-width:1000px) 58vw, 27vw" width="1040" height="611" alt="Ligne Sud, architectes" fetchpriority="high"></a></div>
+      <div><a href="trois-terres.html" data-voir="Trois Terres"><img src="vues/trois-terres.webp" srcset="vues/petit/trois-terres.webp 640w, vues/hd/trois-terres.webp 1560w" sizes="(max-width:1000px) 58vw, 27vw" width="1040" height="611" alt="Trois Terres, céramiste" fetchpriority="high"></a></div>
+    </div>
   </div>
-  <p class="gris suivi">Prix nets, sans TVA à ajouter. Le devis est gratuit. Si vous le souhaitez, je m'occupe ensuite du site pour 39&nbsp;€ par mois : hébergement, sauvegardes et petites modifications.</p>
 </section>
 
-<section class="s contact" id="contact">
-  <div class="g"><h2>Parlons de votre site</h2><p class="gris">Je réponds sous 24&nbsp;h et le premier échange est gratuit. Je travaille à distance, partout en France et en Europe.</p><p id="dispo">Disponible cette semaine.</p><p class="tel"><a class="l" id="tel"></a><a class="l" id="sms">Envoyer un SMS</a></p><button class="l" type="button" id="copier">Copier mon e-mail</button><a class="l" id="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a></div>
+<section class="rubans" aria-label="Ce que je fais">
+  <div class="bande"><p><span>Sites vitrines</span><span>E-commerce</span><span>Refonte</span><span>Outils sur mesure</span><span>SEO &amp; Performance</span><span>Livraison 3 jours</span></p><p aria-hidden="true"><span>Sites vitrines</span><span>E-commerce</span><span>Refonte</span><span>Outils sur mesure</span><span>SEO &amp; Performance</span><span>Livraison 3 jours</span></p><p aria-hidden="true"><span>Sites vitrines</span><span>E-commerce</span><span>Refonte</span><span>Outils sur mesure</span><span>SEO &amp; Performance</span><span>Livraison 3 jours</span></p><p aria-hidden="true"><span>Sites vitrines</span><span>E-commerce</span><span>Refonte</span><span>Outils sur mesure</span><span>SEO &amp; Performance</span><span>Livraison 3 jours</span></p></div>
+  <div class="bande deux" aria-hidden="true"><p><span>Restaurants</span><span>Artisans</span><span>Hôtels</span><span>Architectes</span><span>Boutiques</span><span>Avocats</span><span>Fleuristes</span><span>Coachs</span><span>Logiciels</span></p><p aria-hidden="true"><span>Restaurants</span><span>Artisans</span><span>Hôtels</span><span>Architectes</span><span>Boutiques</span><span>Avocats</span><span>Fleuristes</span><span>Coachs</span><span>Logiciels</span></p><p aria-hidden="true"><span>Restaurants</span><span>Artisans</span><span>Hôtels</span><span>Architectes</span><span>Boutiques</span><span>Avocats</span><span>Fleuristes</span><span>Coachs</span><span>Logiciels</span></p><p aria-hidden="true"><span>Restaurants</span><span>Artisans</span><span>Hôtels</span><span>Architectes</span><span>Boutiques</span><span>Avocats</span><span>Fleuristes</span><span>Coachs</span><span>Logiciels</span></p></div>
+</section>
+
+<section class="s" aria-labelledby="t-une">
+  <div class="entete"><h2 id="t-une"><span class="l"><span>Trois sites</span></span> <span class="l" style="--i:1"><span><em>à la une</em></span></span></h2></div>
+  <div class="une">
+    <div class="r" style="--i:0"><a class="spot" href="trois-terres.html" data-voir="Trois Terres"><i class="lum"></i><span class="c"><span class="cadre"><span class="zoom"><img src="vues/trois-terres.webp" srcset="vues/petit/trois-terres.webp 640w, vues/hd/trois-terres.webp 1560w" sizes="(max-width:1000px) 100vw, 66vw" width="1040" height="611" alt="Site de céramiste rose : trois jarres blanche, bleue et terre cuite" loading="lazy" decoding="async"></span></span><span class="leg"><span><b>Trois Terres</b><span>Céramiste. On choisit sa pièce, le prix suit, elle part au panier.</span></span><span class="ouvre">Ouvrir la démo ↗</span></span></span></a></div>
+    <div class="r" style="--i:1"><a class="spot" href="ligne-sud.html" data-voir="Ligne Sud"><i class="lum"></i><span class="c"><span class="cadre"><span class="zoom"><img src="vues/ligne-sud.webp" srcset="vues/petit/ligne-sud.webp 640w, vues/hd/ligne-sud.webp 1560w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 30vw" width="1040" height="611" alt="Site d'architectes blanc : villa contemporaine et sa piscine face à la mer" loading="lazy" decoding="async"></span></span><span class="leg"><span><b>Ligne Sud</b><span>Architectes</span></span><span class="ouvre">Ouvrir la démo ↗</span></span></span></a></div>
+    <div class="r" style="--i:2"><a class="spot" href="midi-cobalt.html" data-voir="Midi Cobalt"><i class="lum"></i><span class="c"><span class="cadre"><span class="zoom"><img src="vues/midi-cobalt.webp" srcset="vues/petit/midi-cobalt.webp 640w, vues/hd/midi-cobalt.webp 1560w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 30vw" width="1040" height="611" alt="Site de restaurant bleu cobalt : assiette de citrons et réservation" loading="lazy" decoding="async"></span></span><span class="leg"><span><b>Midi Cobalt</b><span>Restaurant</span></span><span class="ouvre">Ouvrir la démo ↗</span></span></span></a></div>
+  </div>
+</section>
+
+<section class="s" id="styles" aria-labelledby="t-styles">
+  <div class="entete"><h2 id="t-styles"><span class="l"><span>Quinze</span></span> <span class="l" style="--i:1"><span><em>univers</em></span></span></h2><p class="chapo r">Démos de style sur mesure — chaque univers est adaptable à votre entreprise.</p></div>
+  <div class="outils">
+    <div class="pilules" role="group" aria-label="Filtrer par métier" id="filtres"><button type="button" aria-pressed="true" data-f="tous">Tous<small>15</small></button><button type="button" aria-pressed="false" data-f="btp">Artisans &amp; BTP<small>5</small></button><button type="button" aria-pressed="false" data-f="resto">Restauration<small>3</small></button><button type="button" aria-pressed="false" data-f="art">Commerce &amp; Art<small>4</small></button><button type="button" aria-pressed="false" data-f="saas">Services &amp; SaaS<small>3</small></button></div>
+    <div class="pilules" role="group" aria-label="Affichage" id="vues"><button type="button" aria-pressed="true" data-v="grille">Grille</button><button type="button" aria-pressed="false" data-v="liste">Index</button></div>
+  </div>
+  <ul class="mur" id="mur">
+    <li class="r" data-c="resto" style="--i:0"><a href="bastide.html" data-voir="Bastide Séraphine"><span class="n mono">01</span><span class="im"><img src="vues/bastide.webp" srcset="vues/petit/bastide.webp 640w, vues/bastide.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site d'hôtel : portail en fer forgé entre deux piliers de pierre" loading="eager" fetchpriority="high" decoding="async"></span><b>Bastide Séraphine</b><i>Hôtel</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Bastide Séraphine">Choisir ce style</button></li>
+    <li class="r" data-c="resto" style="--i:1"><a href="demo/restaurant/index.html" data-voir="Maison Braise"><span class="n mono">02</span><span class="im"><img src="vues/restaurant.webp" srcset="vues/petit/restaurant.webp 640w, vues/restaurant.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site de restaurant bordeaux : une assiette dressée vue du dessus" loading="eager" fetchpriority="high" decoding="async"></span><b>Maison Braise</b><i>Restaurant</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Maison Braise">Choisir ce style</button></li>
+    <li class="r" data-c="btp" style="--i:2"><a href="ligne-sud.html" data-voir="Ligne Sud"><span class="n mono">03</span><span class="im"><img src="vues/ligne-sud.webp" srcset="vues/petit/ligne-sud.webp 640w, vues/ligne-sud.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site d'architectes blanc : villa contemporaine et sa piscine face à la mer" loading="eager" fetchpriority="high" decoding="async"></span><b>Ligne Sud</b><i>Architectes</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Ligne Sud">Choisir ce style</button></li>
+    <li class="r" data-c="btp" style="--i:0"><a href="corvane.html" data-voir="Atelier Corvane"><span class="n mono">04</span><span class="im"><img src="vues/corvane.webp" srcset="vues/petit/corvane.webp 640w, vues/corvane.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site de bottier : des mains cousent une semelle en cuir" loading="lazy" decoding="async"></span><b>Atelier Corvane</b><i>Bottier</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Atelier Corvane">Choisir ce style</button></li>
+    <li class="r" data-c="saas" style="--i:1"><a href="demo/coach/index.html" data-voir="Studio Fracas"><span class="n mono">05</span><span class="im"><img src="vues/coach.webp" srcset="vues/petit/coach.webp 640w, vues/coach.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site de coach sportif bleu vif avec une kettlebell rose" loading="lazy" decoding="async"></span><b>Studio Fracas</b><i>Coach sportif</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Studio Fracas">Choisir ce style</button></li>
+    <li class="r" data-c="art" style="--i:2"><a href="mesange.html" data-voir="Bleu Mésange"><span class="n mono">06</span><span class="im"><img src="vues/mesange.webp" srcset="vues/petit/mesange.webp 640w, vues/mesange.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Boutique de porcelaine : service à thé bleu et blanc près d'une fenêtre" loading="lazy" decoding="async"></span><b>Bleu Mésange</b><i>Porcelaine</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Bleu Mésange">Choisir ce style</button></li>
+    <li class="r" data-c="resto" style="--i:0"><a href="midi-cobalt.html" data-voir="Midi Cobalt"><span class="n mono">07</span><span class="im"><img src="vues/midi-cobalt.webp" srcset="vues/petit/midi-cobalt.webp 640w, vues/midi-cobalt.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site de restaurant bleu cobalt : assiette de citrons et réservation" loading="lazy" decoding="async"></span><b>Midi Cobalt</b><i>Restaurant</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Midi Cobalt">Choisir ce style</button></li>
+    <li class="r" data-c="saas" style="--i:1"><a href="demo/avocate/index.html" data-voir="Claire Montval"><span class="n mono">08</span><span class="im"><img src="vues/avocate.webp" srcset="vues/petit/avocate.webp 640w, vues/avocate.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site d'avocate gris clair : une enfilade d'arches" loading="lazy" decoding="async"></span><b>Claire Montval</b><i>Avocate</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Claire Montval">Choisir ce style</button></li>
+    <li class="r" data-c="art" style="--i:2"><a href="premiere-presse.html" data-voir="Première Presse"><span class="n mono">09</span><span class="im"><img src="vues/premiere-presse.webp" srcset="vues/petit/premiere-presse.webp 640w, vues/premiere-presse.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Boutique d'huile d'olive dorée : deux bouteilles et un rameau d'olivier" loading="lazy" decoding="async"></span><b>Première Presse</b><i>Huile d'olive</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Première Presse">Choisir ce style</button></li>
+    <li class="r" data-c="btp" style="--i:0"><a href="demo/couvreur/index.html" data-voir="Toitures Delmas"><span class="n mono">10</span><span class="im"><img src="vues/couvreur.webp" srcset="vues/petit/couvreur.webp 640w, vues/couvreur.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site de couvreur bleu ciel : un toit de tuiles et une échelle" loading="lazy" decoding="async"></span><b>Toitures Delmas</b><i>Couvreur</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Toitures Delmas">Choisir ce style</button></li>
+    <li class="r" data-c="btp" style="--i:1"><a href="valombre.html" data-voir="Charpentes Valombre"><span class="n mono">11</span><span class="im"><img src="vues/valombre.webp" srcset="vues/petit/valombre.webp 640w, vues/valombre.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site de charpentier : grande charpente en bois et estimation de prix" loading="lazy" decoding="async"></span><b>Charpentes Valombre</b><i>Charpentier</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Charpentes Valombre">Choisir ce style</button></li>
+    <li class="r" data-c="art" style="--i:2"><a href="demo/fleuriste/index.html" data-voir="Pivoine et Persil"><span class="n mono">12</span><span class="im"><img src="vues/fleuriste.webp" srcset="vues/petit/fleuriste.webp 640w, vues/fleuriste.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site de fleuriste jaune : un bouquet rose à composer" loading="lazy" decoding="async"></span><b>Pivoine et Persil</b><i>Fleuriste</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Pivoine et Persil">Choisir ce style</button></li>
+    <li class="r" data-c="btp" style="--i:0"><a href="pas-a-pas.html" data-voir="Pas à pas"><span class="n mono">13</span><span class="im"><img src="vues/pas-a-pas.webp" srcset="vues/petit/pas-a-pas.webp 640w, vues/pas-a-pas.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site d'un fabricant d'escaliers : escalier suspendu en chêne" loading="lazy" decoding="async"></span><b>Pas à pas</b><i>Escaliers</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Pas à pas">Choisir ce style</button></li>
+    <li class="r" data-c="art" style="--i:1"><a href="trois-terres.html" data-voir="Trois Terres"><span class="n mono">14</span><span class="im"><img src="vues/trois-terres.webp" srcset="vues/petit/trois-terres.webp 640w, vues/trois-terres.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site de céramiste rose : trois jarres blanche, bleue et terre cuite" loading="lazy" decoding="async"></span><b>Trois Terres</b><i>Céramiste</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Trois Terres">Choisir ce style</button></li>
+    <li class="r" data-c="saas" style="--i:2"><a href="demo/startup/index.html" data-voir="Calepa"><span class="n mono">15</span><span class="im"><img src="vues/startup.webp" srcset="vues/petit/startup.webp 640w, vues/startup.webp 1040w" sizes="(max-width:700px) 100vw, (max-width:1000px) 50vw, 33vw" width="1040" height="611" alt="Site d'un logiciel de planning d'équipe, blanc et sobre" loading="lazy" decoding="async"></span><b>Calepa</b><i>Logiciel</i><span class="fl" aria-hidden="true">↗</span></a><button class="ch" type="button" data-style="Calepa">Choisir ce style</button></li>
+  </ul>
+  <p class="mono" id="total" role="status" style="margin-top:34px">15 styles affichés</p>
+</section>
+
+<section class="s" id="methode" aria-labelledby="t-meth">
+  <div class="entete"><h2 id="t-meth"><span class="l"><span>En ligne en</span></span> <span class="l" style="--i:1"><span><em>trois temps</em></span></span></h2></div>
+  <ol class="pas">
+    <li class="r" style="--i:0"><p class="mono">01 / Jour 1</p><h3>Cadrage express</h3><p>On fixe ensemble le style, les pages et les textes. Vous recevez un devis ferme avant que je commence.</p></li>
+    <li class="r" style="--i:1"><p class="mono">02 / Jours 2 et 3</p><h3>Design &amp; code</h3><p>Je construis votre site et vous le suivez sur un lien privé. Vous me dites ce qui doit changer.</p></li>
+    <li class="r" style="--i:2"><p class="mono">03 / Fin du jour 3</p><h3>Mise en ligne</h3><p>Tests sur téléphone, réglages pour Google, puis prise en main : je vous montre comment tout fonctionne.</p></li>
+  </ol>
+  <div class="pile">
+    <div class="r"><h3>Mes outils</h3><ul class="puces"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Node.js</li><li>Supabase</li><li>Vercel</li></ul></div>
+    <div class="r" style="--i:1"><h3>Mes exigences</h3><ul class="puces"><li>Score Performance 95+</li><li>Responsive</li><li>Code propre</li></ul></div>
+  </div>
+</section>
+
+<section class="s" id="offres" aria-labelledby="t-off">
+  <div class="entete"><h2 id="t-off"><span class="l"><span>Des prix</span></span> <span class="l" style="--i:1"><span><em>simples</em></span></span></h2><p class="chapo r">Prix nets, sans TVA à ajouter. Le devis est gratuit.</p></div>
+  <div class="offres">
+    <article class="spot r" style="--i:0"><i class="lum"></i><div class="c"><div class="ht"><span class="mono">3 jours</span></div><h3>Site neuf</h3><p class="prix"><small>dès</small>490&nbsp;€</p><ul><li>490&nbsp;€ pour une page</li><li>890&nbsp;€ jusqu'à cinq pages</li><li>Textes compris, adapté au téléphone</li></ul><button class="choix" type="button" data-type="Site neuf">Choisir un site neuf <span class="f" aria-hidden="true">→</span></button></div></article>
+    <article class="spot r" style="--i:1"><i class="lum"></i><div class="c"><div class="ht"><span class="mono">3 jours</span><span class="badge">Conseillé si vous avez déjà un site</span></div><h3>Refonte &amp; vitesse</h3><p class="prix"><small>dès</small>490&nbsp;€</p><ul><li>Votre site actuel redessiné</li><li>Des pages plus rapides</li><li>Bien préparé pour Google</li></ul><button class="choix" type="button" data-type="Refonte">Choisir une refonte <span class="f" aria-hidden="true">→</span></button></div></article>
+    <article class="spot r" style="--i:2"><i class="lum"></i><div class="c"><div class="ht"><span class="mono">1 à 5 jours</span></div><h3>Outil sur mesure</h3><p class="prix">Sur devis</p><ul><li>Boutique en ligne</li><li>Réservation ou prise de rendez-vous</li><li>Devis, suivi de commandes</li></ul><button class="choix" type="button" data-type="Outil sur mesure">Choisir un outil <span class="f" aria-hidden="true">→</span></button></div></article>
+  </div>
+  <p class="note r">Si vous le souhaitez, je m'occupe ensuite du site pour 39&nbsp;€ par mois : hébergement, sauvegardes et petites modifications.</p>
+</section>
+
+<section class="s contact" id="contact" aria-labelledby="t-con">
+  <div class="g">
+    <p class="dispo" data-dispo>Disponible cette semaine</p>
+    <h2 id="t-con"><span class="l"><span>Parlons de</span></span><br><span class="l" style="--i:1"><span><em>votre site</em></span></span></h2>
+    <p class="chapo r">Je réponds sous 24&nbsp;h et le premier échange est gratuit. Je travaille à distance, partout en France et en Europe.</p>
+    <div class="voies r">
+      <div class="spot"><i class="lum"></i><a class="c voie" href="tel:+33743555679"><span><small>Appeler</small><b>07 43 55 56 79</b></span><span class="f" aria-hidden="true">↗</span></a></div>
+      <div class="spot"><i class="lum"></i><a class="c voie" href="sms:+33743555679"><span><small>Par message</small><b>Envoyer un SMS</b></span><span class="f" aria-hidden="true">↗</span></a></div>
+      <div class="spot"><i class="lum"></i><button class="c voie" type="button" id="copier"><span><small>Copier l'e-mail</small><b>enzo.bouarab1@gmail.com</b></span><span class="f" aria-hidden="true">↗</span></button></div>
+      <a class="lien" id="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a>
+    </div>
+  </div>
   <div>
     <form id="form" novalidate>
-      <label>Nom<input id="f-nom" name="nom" autocomplete="name"></label>
-      <label>Entreprise<input id="f-ent" name="entreprise" autocomplete="organization"></label>
-      <label>E-mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
-      <label>Type de projet<select id="f-type" name="type"><option>Site neuf</option><option>Refonte</option><option>Outil sur mesure</option><option>Je ne sais pas encore</option></select></label>
-      <label class="tout">Style qui vous plaît<select id="f-style" name="style"><option>Pas encore choisi</option></select></label>
-      <label class="tout">Votre projet<textarea id="f-desc" name="description"></textarea></label>
-      <button class="b tout" type="submit">Envoyer ma demande</button>
+      <label for="f-nom">Nom<input id="f-nom" name="nom" autocomplete="name" placeholder="Camille Martin"></label>
+      <label for="f-ent">Entreprise<input id="f-ent" name="entreprise" autocomplete="organization" placeholder="Menuiserie Martin"></label>
+      <label for="f-mail">E-mail<input id="f-mail" name="email" type="email" autocomplete="email" placeholder="vous@entreprise.fr"></label>
+      <label for="f-type">Type de projet<select id="f-type" name="type"><option>Site neuf</option><option>Refonte</option><option>Outil sur mesure</option><option>Je ne sais pas encore</option></select></label>
+      <label class="tout" for="f-style">Style qui vous plaît<select id="f-style" name="style"><option>Pas encore choisi</option><option>Bastide Séraphine</option><option>Maison Braise</option><option>Ligne Sud</option><option>Atelier Corvane</option><option>Studio Fracas</option><option>Bleu Mésange</option><option>Midi Cobalt</option><option>Claire Montval</option><option>Première Presse</option><option>Toitures Delmas</option><option>Charpentes Valombre</option><option>Pivoine et Persil</option><option>Pas à pas</option><option>Trois Terres</option><option>Calepa</option></select></label>
+      <label class="tout" for="f-desc">Votre projet<textarea id="f-desc" name="description" placeholder="Un site pour présenter mes chantiers et recevoir des demandes de devis."></textarea></label>
+      <button class="b tout" type="submit" data-mag><span>Envoyer ma demande <span class="f" aria-hidden="true">→</span></span></button>
     </form>
-    <div id="merci" hidden tabindex="-1"><h3 id="m-t"></h3><p id="m-p"></p><button class="b" type="button" id="m-copie">Copier le message</button><button class="l" type="button" id="m-retour">Modifier ma demande</button></div>
+    <div id="merci" hidden tabindex="-1"><h3 id="m-t"></h3><p id="m-p"></p><button class="b" type="button" id="m-copie"><span>Copier le message</span></button><button class="lien" type="button" id="m-retour">Modifier ma demande</button></div>
   </div>
 </section>
 </main>
-<footer><p>Développeur web freelance, 3 ans d'expérience, basé dans le Var.</p><a id="mail"></a>
-  <details><summary>Mentions légales</summary><p>Les entreprises présentées sont imaginaires : ces sites sont des créations d'Enzo Bouarab, rien n'y est à vendre ni à réserver.</p><p>Outils habituels : Next.js, React, TypeScript, Tailwind CSS, Node.js, Supabase et Vercel.</p><p>Éditeur et directeur de la publication : Enzo Bouarab, entrepreneur individuel. SIRET : <span data-c="siret"></span>. Adresse : <span data-c="adresse"></span>. Téléphone : <span data-c="telephone"></span>. Hébergeur : <span data-c="hebergeur"></span>.</p><p>Aucun cookie de suivi. Les données du formulaire servent uniquement à vous répondre. Google Fonts, qui fournit les polices, et l'hébergeur reçoivent votre adresse IP.</p></details>
+
+<footer>
+  <div class="colonnes"><p>Développeur web freelance, 3 ans d'expérience.<br>Basé dans le Var, à distance partout en Europe.</p><nav aria-label="Liens rapides"><a href="#styles">Projets</a><a href="#offres">Offres</a><a href="#contact">Contact</a><a href="mailto:enzo.bouarab1@gmail.com">enzo.bouarab1@gmail.com</a><button type="button" data-bascule id="bascule"></button></nav></div>
+  <details><summary>Mentions légales</summary><p>Les entreprises présentées sont imaginaires : ces sites sont des créations d'Enzo Bouarab, rien n'y est à vendre ni à réserver.</p><p>Éditeur et directeur de la publication : Enzo Bouarab, entrepreneur individuel. SIRET : 134 452 176 00016. Adresse : 335 chemin du Resty, 83470 Saint-Maximin-la-Sainte-Baume. Téléphone : 07 43 55 56 79. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p><p>Aucun cookie de suivi. Les données du formulaire servent uniquement à vous répondre. L'hébergeur reçoit votre adresse IP, ainsi que Google Fonts quand vous ouvrez un exemple.</p></details>
+  <p class="geant" id="geant" aria-hidden="true">ENZO BOUARAB</p>
 </footer>
+
+<div id="vol" aria-hidden="true"><img alt="" width="1040" height="611"></div>
+<div id="curseur" class="cache" aria-hidden="true"><i></i><b>Voir ↗</b></div>
+<div id="toast" role="status"></div>
 
 <script>
 /* Réglages */
 const CONFIG = {
   email: 'enzo.bouarab1@gmail.com',
-  telephone: '07 43 55 56 79',
-  linkedin: '',          // adresse de ton profil. Vide = lien masqué
-  disponible: true,      // false retire « Disponible cette semaine »
-  siret: '134 452 176 00016',
-  adresse: '335 chemin du Resty, 83470 Saint-Maximin-la-Sainte-Baume',
-  hebergeur: 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis',
-  envoi: ''              // service de formulaire (Formspree…). Vide = ouvre la messagerie du visiteur
+  linkedin: '',       // adresse du profil. Vide = lien masqué
+  disponible: true,   // false retire « Disponible cette semaine »
+  envoi: ''           // service de formulaire (Formspree…). Vide = ouvre la messagerie du visiteur
 };
-/* Les styles, dans l'ordre d'affichage : page, vignette, nom, métier */
-const STYLES = [
-  ['bastide.html', 'bastide', 'Bastide Séraphine', 'Hôtel'],
-  ['demo/restaurant/index.html', 'restaurant', 'Maison Braise', 'Restaurant'],
-  ['ligne-sud.html', 'ligne-sud', 'Ligne Sud', 'Architectes'],
-  ['corvane.html', 'corvane', 'Atelier Corvane', 'Bottier'],
-  ['demo/coach/index.html', 'coach', 'Studio Fracas', 'Coach sportif'],
-  ['mesange.html', 'mesange', 'Bleu Mésange', 'Porcelaine'],
-  ['midi-cobalt.html', 'midi-cobalt', 'Midi Cobalt', 'Restaurant'],
-  ['demo/avocate/index.html', 'avocate', 'Claire Montval', 'Avocate'],
-  ['premiere-presse.html', 'premiere-presse', 'Première Presse', "Huile d'olive"],
-  ['demo/couvreur/index.html', 'couvreur', 'Toitures Delmas', 'Couvreur'],
-  ['valombre.html', 'valombre', 'Charpentes Valombre', 'Charpentier'],
-  ['demo/fleuriste/index.html', 'fleuriste', 'Pivoine et Persil', 'Fleuriste'],
-  ['pas-a-pas.html', 'pas-a-pas', 'Pas à pas', 'Escaliers'],
-  ['trois-terres.html', 'trois-terres', 'Trois Terres', 'Céramiste'],
-  ['demo/startup/index.html', 'startup', 'Calepa', 'Logiciel']
-];
 {
-const $ = i => document.getElementById(i), calme = matchMedia('(prefers-reduced-motion: reduce)');
-$('mur').innerHTML = STYLES.map(([page, img, nom, metier]) => `<li><a href="${page}"><img src="vues/${img}.webp" width="1040" height="611" alt=""><span><b>${nom}</b><i>${metier}</i></span></a></li>`).join('');
-$('f-style').insertAdjacentHTML('beforeend', STYLES.map(s => `<option>${s[2]}</option>`).join(''));
-$('linkedin').href = CONFIG.linkedin || '#'; $('linkedin').hidden = !CONFIG.linkedin; $('dispo').hidden = !CONFIG.disponible;
-$('tel').textContent = CONFIG.telephone; $('tel').href = 'tel:+33' + CONFIG.telephone.replace(/\s/g, '').slice(1); $('sms').href = $('tel').href.replace('tel:', 'sms:');
-$('mail').href = 'mailto:' + CONFIG.email; $('mail').textContent = CONFIG.email;
-document.querySelectorAll('[data-c]').forEach(e => e.textContent = CONFIG[e.dataset.c]);
+const $ = i => document.getElementById(i), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const H = document.documentElement, ANIM = H.classList.contains('anim'), SOURIS = matchMedia('(hover:hover) and (pointer:fine)').matches, FIN = 'cubic-bezier(.16,1,.3,1)';
+const borne = (v, a, b) => Math.min(b, Math.max(a, v));
 
+/* ---------- Moteur : une seule boucle, qui s'arrête quand rien ne bouge ---------- */
+const actifs = new Set(); let image = 0, avant = 0;
+const ressort = (k, f, x = 0, y = 0) => ({k, f, x, y, tx: x, ty: y});
+const lance = () => { if (!image) { avant = performance.now(); image = requestAnimationFrame(boucle); } };
+const vers = (s, x, y = 0) => { s.tx = x; s.ty = y; actifs.add(s); lance(); };
+function boucle(t) {
+  const dt = borne((t - avant) / 16.67, .2, 3); avant = t; image = 0;
+  for (const s of actifs) {
+    const k = 1 - Math.pow(1 - s.k, dt); s.x += (s.tx - s.x) * k; s.y += (s.ty - s.y) * k;
+    if (Math.abs(s.tx - s.x) < .02 && Math.abs(s.ty - s.y) < .02) { s.x = s.tx; s.y = s.ty; actifs.delete(s); }
+    s.f(s.x, s.y);
+  }
+  if (actifs.size) image = requestAnimationFrame(boucle);
+}
 
-document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { $('f-type').value = b.dataset.type; $('contact').scrollIntoView({behavior: calme.matches ? 'auto' : 'smooth'}); $('f-nom').focus({preventScroll: true}); });
+/* ---------- Ouverture ---------- */
+if (H.classList.contains('intro')) {
+  const t0 = performance.now(), c = t => { const p = borne((t - t0) / 560, 0, 1); $('compte').textContent = String(Math.round(p * p * (3 - 2 * p) * 100)).padStart(2, '0'); if (p < 1) requestAnimationFrame(c); };
+  requestAnimationFrame(c);
+}
+
+/* ---------- Grain ---------- */
+{ const c = document.createElement('canvas'); c.width = c.height = 180; const x = c.getContext('2d'), d = x.createImageData(180, 180); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); $('grain').style.backgroundImage = `url(${c.toDataURL()})`; }
+
+/* ---------- Défilement : progression, éventail, parallaxe, menu ---------- */
+const cartes = $$('#eventail > div'), ordre = [-1, 1, 0], par = $$('.une > div').map((e, i) => ({e, f: i ? 30 : -16})), geant = $('geant');
+const liens = $$('.tete nav a'), ancres = liens.map(a => $(a.hash.slice(1))); let hv = innerHeight, haut = 1, ici = -1;
+const eventail = p => cartes.forEach((c, n) => { const i = ordre[n], w = c.offsetWidth, petit = innerWidth <= 1000; c.style.transform = `translate3d(${i * w * (petit ? .2 + .16 * p : .27 + .19 * p)}px,${Math.abs(i) * (6 + 20 * p)}px,${i ? -60 : 0}px) rotateX(${8 - 8 * p}deg) rotate(${i * (4 + 5 * p)}deg)`; });
+const mesure = () => { hv = innerHeight; haut = Math.max(1, H.scrollHeight - hv); const y = scrollY; par.forEach(o => { const r = o.e.parentElement.getBoundingClientRect(); o.c = r.top + y + r.height / 2; }); const g = geant.parentElement.getBoundingClientRect(); geant._y = g.bottom + y; peint(defile.x); };
+const peint = y => {
+  $('avance').style.transform = `scaleX(${borne(y / haut, 0, 1)})`;
+  if (!ANIM) return;
+  if (y < hv * 1.3) eventail(borne(y / (hv * .7), 0, 1));
+  for (const o of par) { const d = (o.c - y - hv / 2) / hv; if (innerWidth > 1000 && Math.abs(d) < 1.3) o.e.style.translate = `0 ${(d * o.f).toFixed(2)}px`; }
+  const g = (geant._y - y - hv) / hv; if (g < 1) geant.style.transform = `translate3d(0,${(Math.max(0, g) * 46).toFixed(1)}%,0)`;
+};
+const defile = ressort(.16, peint, scrollY);
+const menu = () => { let n = -1; ancres.forEach((s, i) => { if (s.getBoundingClientRect().top < hv * .42) n = i; }); if (n === ici) return; ici = n; liens.forEach((a, i) => { a.classList.toggle('ici', i === n); if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); const a = liens[n]; $('point').style.opacity = a && a.offsetWidth ? 1 : 0; if (a) $('point').style.transform = `translate3d(${a.offsetLeft + a.offsetWidth / 2}px,0,0)`; };
+addEventListener('scroll', () => { ANIM ? vers(defile, scrollY) : peint(scrollY); menu(); }, {passive: true});
+addEventListener('resize', () => { ici = -2; mesure(); menu(); if (!ANIM) eventail(.35); });
+eventail(ANIM ? 0 : .35); mesure(); menu(); addEventListener('load', mesure); new ResizeObserver(mesure).observe(document.body);
+
+/* ---------- Révélations ---------- */
+const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .05});
+$$('.r, h2').forEach(e => io.observe(e));
+
+/* ---------- Images : le squelette part quand l'image est là ---------- */
+$$('.im img').forEach(i => { const ok = () => i.parentElement.classList.add('ok'); if (i.complete) ok(); else { i.addEventListener('load', ok); i.addEventListener('error', ok); } });
+
+/* ---------- Rubans : ils ralentissent sous la souris ---------- */
+if (ANIM) $$('.bande').forEach(b => { const a = b.getAnimations()[0]; if (!a) return; const v = ressort(.07, x => a.playbackRate = x, 1); b.addEventListener('pointerenter', () => vers(v, .18)); b.addEventListener('pointerleave', () => vers(v, 1)); });
+
+/* ---------- Souris : halo, curseur, boutons aimantés, inclinaison, bords lumineux ---------- */
+if (SOURIS) {
+  const spots = $$('.spot'), suivi = new Map(); spots.forEach(s => suivi.set(s, s.querySelector('.lum')));
+  const groupe = new Map(spots.map(s => [s, $$('.spot', s.closest('.une, .offres, .voies'))]));
+  document.addEventListener('pointermove', e => { const s = e.target.closest?.('.spot'); if (!s) return; for (const v of groupe.get(s)) { const r = v.getBoundingClientRect(); suivi.get(v).style.transform = `translate3d(${e.clientX - r.left}px,${e.clientY - r.top}px,0)`; } }, {passive: true});
+  $$('.une, .offres, .voies').forEach(g => { g.addEventListener('pointerenter', () => $$('.spot', g).forEach(s => s.classList.add('in'))); g.addEventListener('pointerleave', () => $$('.spot', g).forEach(s => s.classList.remove('in'))); });
+}
+if (SOURIS && ANIM) {
+  const cur = $('curseur'), c = ressort(.24, (x, y) => cur.style.transform = `translate3d(${x}px,${y}px,0)`), h = ressort(.045, (x, y) => $('halo').style.transform = `translate3d(${x}px,${y}px,0)`, innerWidth * .7, innerHeight * .3);
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    if (cur.classList.contains('cache')) { c.x = e.clientX; c.y = e.clientY; cur.classList.remove('cache'); }
+    vers(c, e.clientX, e.clientY); vers(h, e.clientX, e.clientY);
+    const v = e.target.closest?.('[data-voir]'), b = !v && e.target.closest?.('a, button, summary, select');
+    cur.classList.toggle('voir', !!v); cur.classList.toggle('bouton', !!b); cur.style.opacity = e.target.closest?.('input, textarea') ? 0 : '';
+  }, {passive: true});
+  document.documentElement.addEventListener('pointerleave', () => cur.classList.add('cache'));
+  $$('[data-mag]').forEach(b => { const t = b.firstElementChild, s = ressort(.16, (x, y) => { b.style.transform = `translate3d(${x}px,${y}px,0)`; t.style.translate = `${x * .35}px ${y * .35}px`; }); let r; b.addEventListener('pointerenter', () => { const q = b.getBoundingClientRect(); r = {x: q.left - s.x + q.width / 2, y: q.top - s.y + q.height / 2, w: q.width}; }); b.addEventListener('pointermove', e => r && vers(s, borne((e.clientX - r.x) * .22, -14, 14), borne((e.clientY - r.y) * .3, -9, 9))); b.addEventListener('pointerleave', () => vers(s, 0, 0)); });
+  $$('.une a').forEach(a => { const s = ressort(.1, (x, y) => a.style.transform = `rotateX(${y}deg) rotateY(${x}deg)`); a.parentElement.addEventListener('pointermove', e => { const r = a.parentElement.getBoundingClientRect(), m = r.width > 800 ? 3 : 6; vers(s, ((e.clientX - r.left) / r.width - .5) * 2 * m, (.5 - (e.clientY - r.top) / r.height) * 2 * m); }); a.parentElement.addEventListener('pointerleave', () => vers(s, 0, 0)); });
+}
+
+/* ---------- Galerie : filtres et deux vues ---------- */
+const mur = $('mur'), items = $$('li', mur);
+const compte = () => { const n = items.filter(l => !l.hidden).length; $('total').textContent = `${n} styles affichés`; };
+$('filtres').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+  $$('button', $('filtres')).forEach(x => x.setAttribute('aria-pressed', x === b));
+  const avantR = new Map(items.filter(l => !l.hidden).map(l => [l, l.getBoundingClientRect()]));
+  items.forEach(l => l.hidden = b.dataset.f !== 'tous' && l.dataset.c !== b.dataset.f); compte();
+  if (!ANIM) return;
+  items.filter(l => !l.hidden).forEach((l, i) => { l.classList.add('vu'); const n = l.getBoundingClientRect(), o = avantR.get(l); if (o) l.animate([{transform: `translate3d(${o.left - n.left}px,${o.top - n.top}px,0)`}, {transform: 'none'}], {duration: 750, easing: FIN}); else l.animate([{opacity: 0, transform: 'translate3d(0,30px,0) scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 700, delay: 60 + i * 30, easing: FIN, fill: 'backwards'}); });
+});
+const affiche = (v, anime) => {
+  mur.classList.toggle('liste', v === 'liste'); $$('button', $('vues')).forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); try { sessionStorage.setItem('vue', v); } catch {}
+  if (anime && ANIM) items.filter(l => !l.hidden).forEach((l, i) => { l.classList.add('vu'); l.animate([{opacity: 0, transform: 'translate3d(0,34px,0)'}, {opacity: 1, transform: 'none'}], {duration: 800, delay: i * 35, easing: FIN, fill: 'backwards'}); });
+};
+$('vues').addEventListener('click', e => { const b = e.target.closest('button'); if (b) affiche(b.dataset.v, true); });
+try { if (sessionStorage.getItem('vue') === 'liste') affiche('liste'); } catch {}
+
+/* Aperçu qui suit la souris dans la vue Index */
+{
+  const vol = $('vol'), im = vol.firstElementChild; let source = '';
+  const place = (x, y) => vol.style.transform = `translate3d(${x}px,${y}px,0)`, s = ressort(.13, place);
+  const cible = (x, y) => { const w = vol.offsetWidth, h = vol.offsetHeight; return [borne(x + 30, 12, innerWidth - w - 12), borne(y - h / 2, 80, Math.max(80, innerHeight - h - 12))]; };
+  const montre = (a, x, y) => {
+    const u = a.querySelector('img').getAttribute('src'), [tx, ty] = cible(x, y);
+    if (!vol.classList.contains('on')) { s.x = tx; s.y = ty; place(tx, ty); }
+    if (u !== source) { source = u; im.src = u; if (ANIM) im.animate([{clipPath: 'inset(100% 0 0 0)', transform: 'scale(1.12)'}, {clipPath: 'inset(0)', transform: 'none'}], {duration: 600, easing: FIN}); }
+    vol.classList.add('on'); if (ANIM) vers(s, tx, ty); else place(tx, ty);
+  };
+  const cache = () => vol.classList.remove('on');
+  if (SOURIS) { mur.addEventListener('pointermove', e => { const a = mur.classList.contains('liste') && e.target.closest('a'); a ? montre(a, e.clientX, e.clientY) : cache(); }); mur.addEventListener('pointerleave', cache); addEventListener('scroll', () => { if (vol.classList.contains('on') && !mur.matches(':hover')) cache(); }, {passive: true}); }
+  mur.addEventListener('focusin', e => { const a = e.target.closest('a'); if (a && mur.classList.contains('liste') && a.matches(':focus-visible') && innerWidth > 700) { const r = a.getBoundingClientRect(); montre(a, innerWidth * .55, r.top + r.height / 2); } }); mur.addEventListener('focusout', cache);
+}
+
+/* ---------- Choix d'un style ou d'une offre : le formulaire se remplit ---------- */
+const flash = c => { const l = c.closest('label'); l.classList.remove('flash'); void l.offsetWidth; l.classList.add('flash'); };
+const auFormulaire = c => { $('form').hidden = false; $('merci').hidden = true; (innerWidth > 1000 ? $('contact') : $('form')).scrollIntoView({behavior: ANIM ? 'smooth' : 'auto', block: 'start'}); $('f-nom').focus({preventScroll: true}); setTimeout(() => flash(c), ANIM ? 750 : 50); };
+$$('[data-type]').forEach(b => b.onclick = () => { $('f-type').value = b.dataset.type; auFormulaire($('f-type')); dis(`Offre choisie : ${b.dataset.type}`); });
+$$('[data-style]').forEach(b => b.onclick = () => { $('f-style').value = b.dataset.style; auFormulaire($('f-style')); dis(`Style choisi : ${b.dataset.style}`); });
+$$('[data-voir]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem('style', a.dataset.voir); } catch {} }));
+addEventListener('pageshow', () => { try { const s = sessionStorage.getItem('style'); if (s && $('f-style').selectedIndex <= 0) $('f-style').value = s; } catch {} });
+$('creneau').addEventListener('click', () => { if (!$('f-desc').value) $('f-desc').value = 'Je souhaite réserver un créneau pour parler de mon projet.'; });
+
+/* ---------- Message, copie, heure ---------- */
+let fin; const dis = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(fin); fin = setTimeout(() => $('toast').classList.remove('on'), 2600); };
 const copie = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
-$('copier').onclick = async () => { $('copier').textContent = await copie(CONFIG.email) ? 'Adresse copiée' : CONFIG.email; setTimeout(() => $('copier').textContent = 'Copier mon e-mail', 4000); };
+$('copier').onclick = async () => dis(await copie(CONFIG.email) ? 'Adresse copiée' : CONFIG.email);
+const heure = () => $('heure').textContent = 'Var, FR · ' + new Intl.DateTimeFormat('fr-FR', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris'}).format(new Date()); heure(); setInterval(heure, 10000);
+if (CONFIG.linkedin) { $('linkedin').href = CONFIG.linkedin; $('linkedin').hidden = false; }
+if (!CONFIG.disponible) $$('[data-dispo]').forEach(e => e.hidden = true);
+$('bascule').textContent = ANIM ? 'Couper les animations' : 'Activer les animations';
+$$('[data-bascule]').forEach(b => b.onclick = () => { try { localStorage.setItem('anim', ANIM ? '0' : '1'); sessionStorage.removeItem('intro'); } catch {} history.replaceState(null, '', location.pathname); scrollTo({top: 0, behavior: 'instant'}); location.reload(); });
 
+/* ---------- Formulaire ---------- */
 const F = $('form'), REQ = {nom: 'Indiquez votre nom.', email: 'Indiquez votre e-mail.', description: 'Décrivez votre projet en une phrase au moins.'};
 let message = '';
 const verifie = k => {
@@ -178,9 +536,9 @@ F.onsubmit = async e => {
   if (!ok) { const a = document.createElement('a'); a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(message)}`; a.click(); }
   $('m-t').textContent = ok ? "Merci, c'est envoyé" : 'Votre message est prêt';
   $('m-p').textContent = ok ? 'Je vous réponds sous 24 h.' : `Il s'ouvre dans votre messagerie : il reste à cliquer sur Envoyer. Si rien ne s'ouvre, copiez-le et envoyez-le à ${CONFIG.email}.`;
-  $('m-copie').hidden = ok; F.hidden = true; $('merci').hidden = false; $('merci').focus();
+  $('m-copie').hidden = ok; F.hidden = true; $('merci').hidden = false; $('merci').focus({preventScroll: true}); $('merci').scrollIntoView({block: 'center', behavior: ANIM ? 'smooth' : 'auto'});
 };
-$('m-copie').onclick = async () => { $('m-copie').textContent = await copie(message) ? 'Message copié' : 'Copie impossible ici'; setTimeout(() => $('m-copie').textContent = 'Copier le message', 3000); };
+$('m-copie').onclick = async () => dis(await copie(message) ? 'Message copié' : 'Copie impossible ici');
 $('m-retour').onclick = () => { $('merci').hidden = true; F.hidden = false; $('f-nom').focus(); };
 }
 </script>
