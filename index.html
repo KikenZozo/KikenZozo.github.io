@@ -58,7 +58,7 @@ img{display:block;width:100%;height:auto}
 /* Rideau d'ouverture : il n'arrête ni le clic ni le défilement */
 .rideau{display:none}
 .intro .rideau{display:flex;position:fixed;inset:0;z-index:100;background:var(--nuit);pointer-events:none;align-items:flex-end;justify-content:space-between;padding:var(--m);animation:leve .5s cubic-bezier(.76,0,.24,1) .6s forwards}
-.rideau b{font-weight:500;font-size:clamp(44px,7vw,110px);letter-spacing:-.06em;line-height:.8}.rideau sup,.eb sup{font-size:.42em;letter-spacing:0;vertical-align:top;position:relative;top:.1em;margin-left:.1em}
+.signe{display:block;height:28px;width:auto;flex:none}.rideau .signe{height:clamp(64px,9vw,150px)}
 .rideau span{font:300 clamp(44px,7vw,110px)/.8 var(--mono);letter-spacing:-.08em;color:var(--porc)}
 @keyframes leve{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
 
@@ -84,7 +84,7 @@ img{display:block;width:100%;height:auto}
 /* En-tête */
 .tete{position:sticky;top:0;z-index:60;height:var(--h);padding:0 var(--m);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;background:#07070899;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
 .marque{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-weight:500;justify-self:start;white-space:nowrap}
-.eb{font-size:22px;font-weight:600;letter-spacing:-.06em;line-height:1}.marque>span:last-child{color:var(--gris)}
+.marque>span:last-child{color:var(--gris)}
 .tete nav{position:relative;display:flex;gap:4px}
 .tete nav a{min-height:44px;padding:0 14px;display:flex;align-items:center;font-size:16px;color:var(--gris);transition:color .3s}.tete nav a:hover,.tete nav a.ici{color:#fff}
 #point{position:absolute;left:-3px;bottom:3px;width:6px;height:6px;border-radius:50%;background:var(--porc);opacity:0;transition:transform .7s var(--e),opacity .3s}
@@ -250,11 +250,11 @@ details{color:#c4c9d2;font-size:16px;margin-top:10px}details p{max-width:56em;ma
 <body>
 <a class="saut" href="#styles">Aller aux projets</a>
 <div class="fond" aria-hidden="true"><i></i><i></i><i id="halo"></i><i id="grain"></i></div>
-<div class="rideau" aria-hidden="true"><b>EB<sup>©</sup></b><span id="compte">00</span></div>
+<div class="rideau" aria-hidden="true"><svg class="signe" viewBox="0 0 89.38 100" aria-hidden="true"><path fill="#fff" d="M0 0H52L48.5 17.5H17.5V41.25H43.75L40.25 58.75H17.5V82.5H35.5L32 100H0Z"/><path fill="#bdcde3" d="M59 0H60A29.38 29.38 0 0 1 80.92 50A29.38 29.38 0 0 1 60 100H39L42.5 82.5H60A11.88 11.88 0 0 0 60 58.75H47.25L50.75 41.25H60A11.88 11.88 0 0 0 60 17.5H55.5Z"/></svg><span id="compte">00</span></div>
 <div id="avance" aria-hidden="true"></div>
 
 <header class="tete">
-  <a class="marque" href="#haut" aria-label="EB© Enzo Bouarab, retour en haut"><span class="eb">EB<sup>©</sup></span><span>Enzo Bouarab</span></a>
+  <a class="marque" href="#haut" aria-label="Enzo Bouarab, retour en haut"><svg class="signe" viewBox="0 0 89.38 100" aria-hidden="true"><path fill="#fff" d="M0 0H52L48.5 17.5H17.5V41.25H43.75L40.25 58.75H17.5V82.5H35.5L32 100H0Z"/><path fill="#bdcde3" d="M59 0H60A29.38 29.38 0 0 1 80.92 50A29.38 29.38 0 0 1 60 100H39L42.5 82.5H60A11.88 11.88 0 0 0 60 58.75H47.25L50.75 41.25H60A11.88 11.88 0 0 0 60 17.5H55.5Z"/></svg><span>Enzo Bouarab</span></a>
   <nav aria-label="Navigation"><a href="#styles">Projets</a><a href="#methode">Méthode</a><a href="#offres">Offres</a><a href="#contact">Contact</a><i id="point" aria-hidden="true"></i></nav>
   <div class="d"><span class="mono" id="heure"></span><a class="b" href="#contact" data-mag><span>Lancer un projet <span class="f" aria-hidden="true">→</span></span></a></div>
 </header>
@@ -348,7 +348,7 @@ details{color:#c4c9d2;font-size:16px;margin-top:10px}details p{max-width:56em;ma
     <div class="voies r">
       <div class="spot"><i class="lum"></i><a class="c voie" href="tel:+33743555679"><span><small>Appeler</small><b>07 43 55 56 79</b></span><span class="f" aria-hidden="true">↗</span></a></div>
       <div class="spot"><i class="lum"></i><a class="c voie" href="sms:+33743555679"><span><small>Par message</small><b>Envoyer un SMS</b></span><span class="f" aria-hidden="true">↗</span></a></div>
-      <div class="spot"><i class="lum"></i><button class="c voie" type="button" id="copier"><span><small>Copier l'e-mail</small><b>enzo.bouarab1@gmail.com</b></span><span class="f" aria-hidden="true">↗</span></button></div>
+      <div class="spot"><i class="lum"></i><button class="c voie" type="button" id="copier"><span><small>Copier l'e-mail</small><b>bouarab.enzo@proton.me</b></span><span class="f" aria-hidden="true">↗</span></button></div>
       <a class="lien" id="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a>
     </div>
   </div>
@@ -368,7 +368,7 @@ details{color:#c4c9d2;font-size:16px;margin-top:10px}details p{max-width:56em;ma
 </main>
 
 <footer>
-  <div class="colonnes"><p>Développeur web freelance, 3 ans d'expérience.<br>Basé dans le Var, à distance partout en Europe.</p><nav aria-label="Liens rapides"><a href="#styles">Projets</a><a href="#offres">Offres</a><a href="#contact">Contact</a><a href="mailto:enzo.bouarab1@gmail.com">enzo.bouarab1@gmail.com</a><button type="button" data-bascule id="bascule"></button></nav></div>
+  <div class="colonnes"><p>Développeur web freelance, 3 ans d'expérience.<br>Basé dans le Var, à distance partout en Europe.</p><nav aria-label="Liens rapides"><a href="#styles">Projets</a><a href="#offres">Offres</a><a href="#contact">Contact</a><a href="mailto:bouarab.enzo@proton.me">bouarab.enzo@proton.me</a><button type="button" data-bascule id="bascule"></button></nav></div>
   <details><summary>Mentions légales</summary><p>Les entreprises présentées sont imaginaires : ces sites sont des créations d'Enzo Bouarab, rien n'y est à vendre ni à réserver.</p><p>Éditeur et directeur de la publication : Enzo Bouarab, entrepreneur individuel. SIRET : 134 452 176 00016. Adresse : 335 chemin du Resty, 83470 Saint-Maximin-la-Sainte-Baume. Téléphone : 07 43 55 56 79. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p><p>Aucun cookie de suivi. Les données du formulaire servent uniquement à vous répondre. L'hébergeur reçoit votre adresse IP, ainsi que Google Fonts quand vous ouvrez un exemple.</p></details>
   <p class="geant" id="geant" aria-hidden="true">ENZO BOUARAB</p>
 </footer>
@@ -380,7 +380,7 @@ details{color:#c4c9d2;font-size:16px;margin-top:10px}details p{max-width:56em;ma
 <script>
 /* Réglages */
 const CONFIG = {
-  email: 'enzo.bouarab1@gmail.com',
+  email: 'bouarab.enzo@proton.me',
   linkedin: '',       // adresse du profil. Vide = lien masqué
   disponible: true,   // false retire « Disponible cette semaine »
   envoi: ''           // service de formulaire (Formspree…). Vide = ouvre la messagerie du visiteur
