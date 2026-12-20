@@ -60,6 +60,7 @@ textarea{min-height:120px;resize:vertical}
 .b:hover{background:#dcdcdc}
 .l{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;font-weight:500}
 [aria-invalid=true]{border-color:#ff8f80}.err{color:#ff9d90;font-size:15px}
+.tel{display:flex;flex-wrap:wrap;gap:0 24px}
 #merci{display:grid;gap:16px;align-content:start;justify-items:start}
 footer{border-top:1px solid var(--trait);padding:24px var(--m) 30px;font-size:15px;color:#c2c2c2;display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between}
 footer a,summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
@@ -95,7 +96,7 @@ details{width:100%}details p{max-width:52em;margin-bottom:10px}
 </section>
 
 <section class="s contact" id="contact">
-  <div class="g"><h2>Parlons de votre site</h2><p class="gris">Je réponds sous 24&nbsp;h et le premier échange est gratuit. Je travaille à distance, partout en France et en Europe.</p><p id="dispo">Disponible cette semaine.</p><button class="l" type="button" id="copier">Copier mon e-mail</button><a class="l" id="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a></div>
+  <div class="g"><h2>Parlons de votre site</h2><p class="gris">Je réponds sous 24&nbsp;h et le premier échange est gratuit. Je travaille à distance, partout en France et en Europe.</p><p id="dispo">Disponible cette semaine.</p><p class="tel"><a class="l" id="tel"></a><a class="l" id="sms">Envoyer un SMS</a></p><button class="l" type="button" id="copier">Copier mon e-mail</button><a class="l" id="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a></div>
   <div>
     <form id="form" novalidate>
       <label>Nom<input id="f-nom" name="nom" autocomplete="name"></label>
@@ -111,13 +112,14 @@ details{width:100%}details p{max-width:52em;margin-bottom:10px}
 </section>
 </main>
 <footer><p>Développeur web freelance, 3 ans d'expérience, basé dans le Var.</p><a id="mail"></a>
-  <details><summary>Mentions légales</summary><p>Les entreprises présentées sont imaginaires : ces sites sont des créations d'Enzo Bouarab, rien n'y est à vendre ni à réserver.</p><p>Outils habituels : Next.js, React, TypeScript, Tailwind CSS, Node.js, Supabase et Vercel.</p><p>Éditeur et directeur de la publication : Enzo Bouarab, entrepreneur individuel. SIRET : <span data-c="siret"></span>. Adresse : <span data-c="adresse"></span>. Hébergeur : <span data-c="hebergeur"></span>.</p><p>Aucun cookie de suivi. Les données du formulaire servent uniquement à vous répondre. Google Fonts, qui fournit les polices, et l'hébergeur reçoivent votre adresse IP.</p></details>
+  <details><summary>Mentions légales</summary><p>Les entreprises présentées sont imaginaires : ces sites sont des créations d'Enzo Bouarab, rien n'y est à vendre ni à réserver.</p><p>Outils habituels : Next.js, React, TypeScript, Tailwind CSS, Node.js, Supabase et Vercel.</p><p>Éditeur et directeur de la publication : Enzo Bouarab, entrepreneur individuel. SIRET : <span data-c="siret"></span>. Adresse : <span data-c="adresse"></span>. Téléphone : <span data-c="telephone"></span>. Hébergeur : <span data-c="hebergeur"></span>.</p><p>Aucun cookie de suivi. Les données du formulaire servent uniquement à vous répondre. Google Fonts, qui fournit les polices, et l'hébergeur reçoivent votre adresse IP.</p></details>
 </footer>
 
 <script>
 /* Réglages */
 const CONFIG = {
   email: 'enzo.bouarab1@gmail.com',
+  telephone: '07 43 55 56 79',
   linkedin: '',          // adresse de ton profil. Vide = lien masqué
   disponible: true,      // false retire « Disponible cette semaine »
   siret: '134 452 176 00016',
@@ -148,6 +150,7 @@ const $ = i => document.getElementById(i), calme = matchMedia('(prefers-reduced-
 $('mur').innerHTML = STYLES.map(([page, img, nom, metier]) => `<li><a href="${page}"><img src="vues/${img}.webp" width="1040" height="611" alt=""><span><b>${nom}</b><i>${metier}</i></span></a></li>`).join('');
 $('f-style').insertAdjacentHTML('beforeend', STYLES.map(s => `<option>${s[2]}</option>`).join(''));
 $('linkedin').href = CONFIG.linkedin || '#'; $('linkedin').hidden = !CONFIG.linkedin; $('dispo').hidden = !CONFIG.disponible;
+$('tel').textContent = CONFIG.telephone; $('tel').href = 'tel:+33' + CONFIG.telephone.replace(/\s/g, '').slice(1); $('sms').href = $('tel').href.replace('tel:', 'sms:');
 $('mail').href = 'mailto:' + CONFIG.email; $('mail').textContent = CONFIG.email;
 document.querySelectorAll('[data-c]').forEach(e => e.textContent = CONFIG[e.dataset.c]);
 
