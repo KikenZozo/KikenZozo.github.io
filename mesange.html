@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bleu Mésange, porcelaine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--t:Bellefair,Georgia,serif;--encre:#1b3272;--k:#1d3f94;--trait:#1b327233}
+.hero{display:grid;justify-items:center;text-align:center;gap:clamp(14px,2.4svh,26px)}
+h1{font-size:min(13vw,21svh);line-height:.86;width:100%;padding:0 var(--m)}
+.hero p{font-size:19px}
+.hero .ph{margin-top:10px;aspect-ratio:auto;height:min(756px,max(360px,82svh - 150px));object-position:50% 84%}
+.rayon{display:grid;grid-template-columns:1fr 1fr;gap:56px 24px;max-width:1344px;margin:0 auto;padding:clamp(70px,12vh,130px) var(--m)}
+.rayon img{aspect-ratio:16/10.4;object-fit:cover}
+.rayon article>div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px}
+.rayon h3{font-size:clamp(26px,2.3vw,36px)}
+.rayon p{font-weight:600}
+.duo{background:#eef1f6}
+@media(max-width:860px){.rayon{grid-template-columns:1fr;gap:38px;padding-block:54px}h1{font-size:17vw}}
+</style>
+</head>
+<body>
+<header class="h"><span></span><nav aria-label="Navigation"><a href="#boutique">Boutique</a><a href="#atelier">L'atelier</a><button type="button" data-panier>Panier (<span data-nb>0</span>)</button></nav></header>
+<main>
+<section class="hero"><h1 data-nom>Bleu Mésange</h1><p>Porcelaine blanche, peinte à la main.</p><img class="ph" src="img/salon.webp" alt="Service à thé blanc et bleu sur une table de marbre, près d'une fenêtre"></section>
+<section class="rayon" id="boutique" aria-label="Boutique"></section>
+<section class="duo inv" id="atelier"><div><h2>Un oiseau demande une matinée</h2><p>Chaque pièce est dessinée, peinte au cobalt, puis cuite à 1400&nbsp;°C. Elle passe au lave-vaisselle, sauf les filets dorés.</p></div><img class="ph" src="img/pinceau.webp" alt="Théière en cours de peinture, pinceaux et pigment bleu" loading="lazy"></section>
+</main>
+<footer class="pied"><span data-nom>Bleu Mésange</span><span>Site de démonstration. Entreprise imaginaire.</span></footer>
+<script src="commun.js"></script>
+<script src="retour.js"></script>
+<script>
+$('boutique').innerHTML = [['theiere', 'Théière blanche aux oiseaux bleus'], ['tasse', 'Tasse et soucoupe aux oiseaux bleus'], ['vase', 'Vase élancé aux oiseaux bleus'], ['assiettes', 'Pile de cinq assiettes au décor bleu']].map(([id, alt]) => `<article><img src="img/${id}.webp" alt="${alt}" loading="lazy"><div><span><h3>${CATALOGUE[id][0]}</h3><p class="num">${eur(CATALOGUE[id][1])}</p></span><button class="b" type="button" data-ajoute="${id}" aria-label="Ajouter au panier : ${CATALOGUE[id][0]}">Ajouter</button></div></article>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo site coach sportif</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2430ff;--pink:#ffb0dc;--ink:#0b0d3a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:500 18px/1.5 "Work Sans","Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,.logo,.xl{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04;margin:0}
+h1{font-size:clamp(66px,10.6vw,210px);line-height:1.04;white-space:nowrap}h2{font-size:clamp(46px,8vw,120px)}
+[data-num]{white-space:nowrap}p{margin:0}a{color:inherit}
+.band{padding:clamp(48px,6vw,90px) max(4vw,18px)}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;min-height:min(840px,94vh);display:flex;flex-direction:column;padding:0 max(4vw,18px) 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;position:relative;z-index:2}
+.logo{font-size:28px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 28px;background:var(--pink);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font:700 18px/1.2 "Work Sans","Segoe UI",sans-serif;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+main :focus-visible{outline-color:var(--blue)}
+h1 span{display:block;position:relative}h1 .a{z-index:0}h1 .b{z-index:2;color:var(--pink)}h1 .c{z-index:2}
+.kb{position:absolute;z-index:1;right:3vw;top:50%;transform:translateY(-50%) rotate(9deg);height:min(94%,60vw);width:auto}
+.low{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:auto;padding-top:26px}
+.low p{max-width:36ch;font-size:20px}
+.ban{background:var(--pink);border-block:4px solid var(--ink);overflow:hidden;white-space:nowrap;padding:12px 0}
+.ban div{display:inline-block;font:400 34px/1.2 Anton,Impact,sans-serif;text-transform:uppercase;animation:m 24s linear infinite}
+@keyframes m{to{transform:translateX(-50%)}}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:30px 0 0;border:3px solid var(--ink)}
+.days button{min-height:58px;border:0;border-right:3px solid var(--ink);background:#fff;color:var(--ink);font:400 24px Anton,Impact,sans-serif;text-transform:uppercase;cursor:pointer;padding:6px 2px}
+.days button:last-child{border:0}.days button[aria-pressed=true]{background:var(--blue);color:#fff}
+.cours{border:3px solid var(--ink);border-top:0;min-height:260px}
+.cours div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:18px 22px;border-bottom:3px solid var(--ink)}
+.cours div:last-child{border:0}.cours .xl{font-size:38px}.cours b{font-size:22px;display:block}
+.tar{background:var(--pink)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:4px solid var(--ink);margin-top:30px;background:#fff}
+.row>div{padding:26px;border-right:4px solid var(--ink)}.row>div:last-child{border:0}
+.row .xl{font-size:clamp(60px,8vw,112px)}
+.row>div:nth-child(2){background:var(--blue);color:#fff}
+.essai{background:var(--blue);color:#fff}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:18px;align-items:end;margin-top:30px}
+label{font-weight:700;display:grid;gap:6px}input{width:100%;min-height:58px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:500 18px "Work Sans","Segoe UI",sans-serif;padding:8px 14px;border-radius:0}
+form p{grid-column:1/-1}
+.essai :focus-visible{outline-color:var(--pink)}
+footer{background:var(--ink);color:#fff;font-size:15px;padding:26px max(4vw,18px)}summary{cursor:pointer;padding:10px 0}
+.call{display:none}
+@media(max-width:820px){
+ .hero{min-height:620px}.top .btn{display:none}h1{font-size:20vw}
+ .kb{height:auto;width:62%;right:-4%;top:auto;bottom:14px;transform:rotate(9deg)}
+ .low .btn{display:none}.low p{max-width:36vw}
+ .row,form{grid-template-columns:minmax(0,1fr)}.row>div{border-right:0;border-bottom:4px solid var(--ink)}
+ .days button{font-size:19px}.cours div{grid-template-columns:78px minmax(0,1fr);padding:16px}.cours .xl{font-size:28px}.cours span:last-child{grid-column:2}
+ .call{display:flex;position:fixed;z-index:5;inset:auto 0 0;padding:10px 20px calc(14px + env(safe-area-inset-bottom,0px)) 16px;background:#fff;border-top:3px solid var(--ink)}.call .btn{flex:1}
+ footer{padding-bottom:116px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ban div{animation:none}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration : studio, horaires et tarifs fictifs</div>
+<header class="hero">
+  <div class="top"><a class="logo" href="#" data-nom>Studio Fracas</a><a class="btn" href="#essai">Séance d'essai</a></div>
+  <svg class="kb" viewBox="0 0 520 620" role="img" aria-label="Kettlebell rose"><path d="M120 300C90 150 130 50 260 50s170 100 140 250" fill="none" stroke="#0b0d3a" stroke-width="92"/><path d="M120 300C90 150 130 50 260 50s170 100 140 250" fill="none" stroke="#ff7cc4" stroke-width="72"/><path d="M98 250C86 140 140 34 260 34" fill="none" stroke="#ffd3ec" stroke-width="16" stroke-linecap="round"/><path d="M260 210c140 0 230 86 230 206 0 92-46 160-104 190H134C76 576 30 508 30 416c0-120 90-206 230-206z" fill="#ff7cc4" stroke="#0b0d3a" stroke-width="10"/><path d="M386 601c56-32 99-98 99-185 0-92-56-165-146-191 60 60 84 130 74 212-8 74-44 130-92 164z" fill="#e14fa4"/><path d="M84 400c4-66 44-114 104-134" fill="none" stroke="#ffd3ec" stroke-width="20" stroke-linecap="round"/><circle cx="254" cy="424" r="104" fill="#fff" stroke="#0b0d3a" stroke-width="10"/><text x="254" y="462" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="108" fill="#0b0d3a">24</text></svg>
+  <h1><span class="a">On pousse.</span><span class="b">On souffle.</span><span class="c">On revient.</span></h1>
+  <div class="low"><p>Cours en petit groupe à <span data-ville>Valombre</span>, huit personnes maximum.</p><a class="btn" href="#essai">Réserver ma séance d'essai</a></div>
+</header>
+<div class="ban" aria-hidden="true"><div>Force • Cardio • Mobilité • Boxe • Petit groupe • Force • Cardio • Mobilité • Boxe • Petit groupe • Force • Cardio • Mobilité • Boxe • Petit groupe • Force • Cardio • Mobilité • Boxe • Petit groupe •&nbsp;</div></div>
+<main>
+<section class="band"><h2>Tu viens quel jour&nbsp;?</h2><div class="days" id="days" role="group" aria-label="Choisir un jour"></div><div class="cours" id="cours" aria-live="polite"></div></section>
+<section class="band tar"><h2>Trois tarifs. <br>C'est tout.</h2><div class="row"><div><div class="xl">18 €</div><b>La séance</b><p>Sans engagement.</p></div><div><div class="xl">150 €</div><b>Le carnet de 10</b><p>Valable six mois.</p></div><div><div class="xl">69 €</div><b>Le mois illimité</b><p>Résiliable chaque mois.</p></div></div></section>
+<section class="band essai" id="essai"><h2>Première séance offerte</h2><p style="margin-top:12px">Débutant ou pas, on adapte les charges. Tu peux aussi appeler le <a data-tel href="tel:+33639980051" data-num>06 39 98 00 51</a>.</p>
+<form><label for="p">Ton prénom<input id="p" autocomplete="given-name" required></label><label for="t">Ton téléphone<input id="t" type="tel" autocomplete="tel" required></label><button class="btn">Je réserve</button><p role="status"></p></form></section>
+</main>
+<footer><details><summary>Mentions légales</summary><p>Site de démonstration. Un vrai site indique ici l'exploitant, le SIRET, la carte professionnelle d'éducateur sportif, l'hébergeur et l'usage des données.</p></details></footer>
+<div class="call"><a class="btn" href="#essai">Réserver ma séance d'essai</a></div>
+<script src="../commun.js"></script>
+<script>
+{
+  const P = {Lun: [['7 h', 'Force', 'Squats, tirages, charges'], ['12 h 15', 'Cardio', 'Court et intense'], ['19 h', 'Boxe', 'Technique et sacs']], Mar: [['12 h 15', 'Mobilité', 'Hanches, dos, épaules'], ['18 h 30', 'Force', 'Kettlebell']], Mer: [['7 h', 'Cardio', 'Rameur et corde'], ['18 h 30', 'Boxe', 'Débutants bienvenus'], ['19 h 45', 'Force', 'Barre']], Jeu: [['12 h 15', 'Force', 'Haut du corps'], ['19 h', 'Mobilité', 'Respiration et étirements']], Ven: [['7 h', 'Force', 'Corps entier'], ['12 h 15', 'Boxe', 'Par deux'], ['18 h', 'Cardio', 'En musique']], Sam: [['10 h', 'Cardio', 'En plein air si possible'], ['11 h 15', 'Force', 'Tous niveaux']]};
+  const K = Object.keys(P), d = document.getElementById('days');
+  d.innerHTML = K.map(k => `<button>${k}</button>`).join('');
+  const show = k => {
+    d.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.textContent === k));
+    document.getElementById('cours').innerHTML = P[k].map(([h, n, t]) => `<div><span class="xl">${h}</span><span><b>${n}</b>${t}</span><span>50 minutes</span></div>`).join('');
+  };
+  d.addEventListener('click', e => e.target.tagName === 'BUTTON' && show(e.target.textContent));
+  show('Lun');
+}
+</script>
+<script src="../../retour.js"></script>
+</body>
+</html>

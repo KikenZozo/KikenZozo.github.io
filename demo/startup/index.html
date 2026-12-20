@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo site startup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--mint:#b8f5d0;--ink:#0a0a0a;--gr:#e3e6e4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,"Segoe UI",sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.04;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px)}h2{font-size:clamp(32px,4vw,52px)}h3{font-size:22px;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(56px,8vw,116px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:10px;background:var(--ink);color:#fff;border:1px solid var(--ink);font:600 16px/1.2 Inter,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#333}.btn.alt{background:#fff;color:var(--ink)}.btn.alt:hover{background:#eef1ef}
+:focus-visible{outline:3px solid #0a7d4a;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px max(5vw,18px)}
+.logo{font-size:23px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo::before{content:"";width:22px;height:22px;border-radius:6px;background:linear-gradient(90deg,var(--ink) 50%,var(--mint) 50%);flex:none}
+.say{text-align:center;max-width:860px;margin:auto;padding:clamp(30px,5vw,64px) 18px clamp(28px,4vw,46px);display:grid;gap:20px;justify-items:center}
+.say p{font-size:19px;max-width:52ch}.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.scene{background:linear-gradient(#fff 22%,var(--mint) 22%);padding:0 max(5vw,14px) clamp(40px,6vw,80px)}
+.app{max-width:1040px;margin:auto;background:#fff;border:1px solid var(--ink);border-radius:16px;box-shadow:0 24px 50px -22px rgb(0 60 35/.45);overflow:hidden}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:16px 20px;border-bottom:1px solid var(--gr)}
+.head b{font:700 19px "Space Grotesk",Inter,sans-serif}
+#etat{font-weight:600;font-size:15px;padding:7px 13px;border-radius:8px;background:#ffe1dc}#etat.ok{background:var(--mint)}
+.grid{display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr))}
+.grid>*{border-bottom:1px solid var(--gr);border-right:1px solid var(--gr);min-height:66px;display:flex;align-items:center}
+.grid .j,.grid .tot{justify-content:center;min-height:44px;font-weight:600;font-size:15px}.grid .n{padding:0 18px;font-weight:600}
+.grid button{background:#fff;border-width:0 1px 1px 0;border-style:solid;border-color:var(--gr);padding:6px;cursor:pointer;font:600 14px Inter,"Segoe UI",sans-serif;color:var(--ink);align-items:stretch}
+.grid button span{flex:1;border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px dashed #a9b2ad;color:#58615c;min-height:44px}
+.grid button:hover span{background:#f1f4f2}.grid .m span{background:var(--mint);border:1px solid var(--mint);color:var(--ink)}.grid .s span{background:var(--ink);border:1px solid var(--ink);color:#fff}
+.grid .s:hover span{background:#333}.grid .m:hover span{background:#9beabb}
+.tot.ko{background:#ffe1dc}
+.aide{padding:13px 20px;font-size:15px}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:42px}
+.trois p{margin-top:8px}
+.prix{border-top:1px solid var(--ink)}
+.p{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.gros{font:700 clamp(80px,13vw,172px)/.95 "Space Grotesk",Inter,sans-serif;letter-spacing:-.06em}
+.p ul{padding-left:1.1em;margin:0 0 22px}.p li{padding:5px 0}
+.fin{background:var(--mint)}
+.fin .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,5vw,80px);align-items:center}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{flex:1 1 220px;font-weight:600;display:grid;gap:6px}
+input{width:100%;min-height:50px;border:1px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:400 16px Inter,"Segoe UI",sans-serif;padding:8px 14px}form p{flex:1 1 100%}
+footer{font-size:15px;padding:22px max(5vw,18px)}summary{cursor:pointer;padding:10px 0}
+@media(max-width:720px){
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr))}.grid .v{display:none}.grid .n{grid-column:1/-1;min-height:34px;padding:0 14px;background:#f5f7f6;font-size:15px}.grid .tn{grid-column:1/-1;min-height:34px;padding:0 14px;font-size:15px}
+ .grid button{padding:4px;min-height:54px;font-size:13px}
+ .trois,.p,.fin .in{grid-template-columns:minmax(0,1fr)}.say .btn{flex:1 1 100%}.acts{width:100%}
+ .top .btn{min-height:44px;padding:8px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration : logiciel, prix et équipe fictifs</div>
+<header>
+  <div class="top"><a class="logo" href="#"><span data-nom>Calepa</span></a><a class="btn" href="#demo">Demander une démo</a></div>
+  <div class="say"><h1>Le planning d'équipe qui voit les trous avant vous</h1><p>Placez vos équipes, repérez aussitôt les services incomplets et partagez la semaine en un lien.</p><div class="acts"><a class="btn" href="#demo">Demander une démo</a><a class="btn alt" href="#prix">Voir le prix</a></div></div>
+</header>
+<main>
+<div class="scene"><div class="app">
+  <div class="head"><b>Semaine du 11 janvier</b><span id="etat" role="status"></span></div>
+  <div class="grid" id="grid"></div>
+  <p class="aide">Essayez : touchez une case pour passer de libre à matin, puis à soir. Il faut une personne par service.</p>
+</div></div>
+<section class="band"><div class="in"><h2>Moins de messages, moins d'oublis</h2><div class="trois"><div><h3>Les trous sautent aux yeux</h3><p>Chaque jour affiche ce qu'il manque, matin et soir, au moment où vous déplacez quelqu'un.</p></div><div><h3>Chacun reçoit sa semaine</h3><p>Un lien par personne, lisible sur téléphone, toujours à jour. Aucune application à installer.</p></div><div><h3>Les échanges restent simples</h3><p>Un salarié propose un échange, l'autre accepte, vous validez. L'historique est conservé.</p></div></div></div></section>
+<section class="band prix" id="prix"><div class="in p"><div><h2>Un seul prix par lieu</h2><div class="gros">29 €</div><p>par mois et par établissement, hors taxes</p></div><div><ul><li>Salariés illimités</li><li>Plannings et échanges illimités</li><li>Export pour votre gestionnaire de paie</li><li>Sans engagement, résiliable en ligne</li></ul><a class="btn" href="#demo">Demander une démo</a></div></div></section>
+<section class="band fin" id="demo"><div class="in"><h2>Voyez-le avec votre propre équipe</h2><form><label for="e">E-mail professionnel<input id="e" type="email" autocomplete="email" required placeholder="vous@example.com"></label><button class="btn">Demander une démo</button><p role="status">Une visite de 20 minutes, en visioconférence.</p></form></div></section>
+</main>
+<footer><details><summary>Mentions légales</summary><p>Site de démonstration. Un vrai site indique ici l'éditeur, le SIRET, l'hébergeur, les conditions d'utilisation et l'usage des données.</p></details></footer>
+<script src="../commun.js"></script>
+<script>
+{
+  const J = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'], L = ['Libre', 'Matin', 'Soir'], N = {Inès: [1, 1, 0, 2, 1], Karim: [2, 0, 1, 1, 0], Lou: [0, 2, 0, 0, 1], Sacha: [1, 1, 0, 1, 0]};
+  const g = document.getElementById('grid'), noms = Object.keys(N);
+  g.innerHTML = `<div class="v"></div>${J.map(j => `<div class="j">${j}</div>`).join('')}` +
+    noms.map(n => `<div class="n">${n}</div>${J.map((_, i) => `<button data-n="${n}" data-i="${i}"><span></span></button>`).join('')}`).join('') +
+    `<div class="n tn">Il manque</div>${J.map(() => '<div class="tot"></div>').join('')}`;
+  const draw = () => {
+    g.querySelectorAll('button').forEach(b => { const v = N[b.dataset.n][b.dataset.i]; b.className = ['', 'm', 's'][v]; b.firstChild.textContent = L[v]; b.setAttribute('aria-label', `${b.dataset.n}, ${J[b.dataset.i]} : ${L[v]}`); });
+    let trous = 0;
+    g.querySelectorAll('.tot').forEach((t, i) => { const m = [1, 2].filter(v => !noms.some(n => N[n][i] === v)); trous += m.length; t.textContent = m.map(v => L[v]).join(', ') || '–'; t.classList.toggle('ko', m.length > 0); });
+    const e = document.getElementById('etat'); e.textContent = trous ? `${trous} service${trous > 1 ? 's' : ''} à pourvoir` : 'Semaine complète'; e.className = trous ? '' : 'ok';
+  };
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const r = N[b.dataset.n]; r[b.dataset.i] = (r[b.dataset.i] + 1) % 3; draw(); } });
+  draw();
+}
+</script>
+<script src="../../retour.js"></script>
+</body>
+</html>

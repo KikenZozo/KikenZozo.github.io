@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ligne Sud, architectes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--x:Geist,system-ui,sans-serif;--n:0}
+body{background:color-mix(in oklab,#fff,#141a28 calc(var(--n)*100%));color:var(--c,#111);--trait:color-mix(in srgb,currentColor 25%,transparent)}
+.hero{min-height:calc(100svh - 72px);display:grid;align-content:center;justify-content:center;padding:0 var(--m) 24px}
+.in{width:min(1344px,100vw - 2*var(--m),104svh)}
+.ligne{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+h1{white-space:nowrap;font-size:clamp(48px,min(7vw,13svh),124px);font-weight:500;letter-spacing:-.055em;line-height:.86}
+h2{font-size:clamp(34px,4vw,68px);font-weight:500;letter-spacing:-.045em}
+.villa{position:relative;aspect-ratio:16/9;overflow:hidden}
+.villa img{position:absolute;inset:0;height:100%;object-fit:cover}
+.villa .soir{opacity:var(--n)}
+.heure{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;margin-top:8px}
+input[type=range]{appearance:none;min-height:44px;padding:0;border:0;background:none;cursor:pointer;color:inherit}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:currentColor}
+input[type=range]::-moz-range-track{height:2px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:currentColor}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:currentColor;border:0}
+output{font-weight:600;min-width:5em;text-align:right}
+.projets{padding:clamp(60px,12vh,130px) var(--m);display:grid;grid-template-columns:1fr 2fr;gap:30px 6vw}
+.projets li{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--trait);font-size:19px}
+.projets li span:last-child{text-align:right}
+@media(max-width:860px){.ligne{flex-direction:column;align-items:start}.projets{grid-template-columns:1fr}.in{width:calc(100vw - 2*var(--m))}h1{font-size:17vw}.villa{aspect-ratio:4/5}.projets li{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="h"><span></span><nav aria-label="Navigation"><a class="garde" href="#projets">Projets</a></nav></header>
+<main>
+<section class="hero"><div class="in"><div class="ligne"><h1 data-nom>Ligne Sud</h1><p>Architectes. Maisons neuves et rénovations.</p></div>
+  <div class="villa"><picture><source media="(max-width:860px)" srcset="img/villa-jour-tel.webp"><img src="img/villa-jour.webp" alt="Villa contemporaine et piscine face à la mer"></picture><picture><source media="(max-width:860px)" srcset="img/villa-soir-tel.webp"><img class="soir" src="img/villa-soir.webp" alt=""></picture></div>
+  <div class="heure"><label for="h">Heure</label><input type="range" id="h" min="14" max="22" step="0.1" value="14"><output id="o" class="num" for="h"></output></div></div></section>
+<section class="projets" id="projets"><h2>Projets</h2><ul><li><span>Maison des Pins</span><span class="num">210 m²</span><span class="num">2026</span></li><li><span>Villa Calanque</span><span class="num">340 m²</span><span class="num">2025</span></li><li><span>Atelier du Port</span><span class="num">95 m²</span><span class="num">2025</span></li><li><span>Grange Haute</span><span class="num">180 m²</span><span class="num">2024</span></li></ul></section>
+</main>
+<footer class="pied"><span data-nom>Ligne Sud</span><span>Site de démonstration. Entreprise imaginaire.</span></footer>
+<script src="commun.js"></script>
+<script src="retour.js"></script>
+<script>
+{
+const R = document.documentElement.style, maj = () => {
+  const q = Math.round(+$('h').value * 4), m = (q % 4) * 15, n = borne((+$('h').value - 16) / 4.5);
+  $('o').textContent = `${Math.floor(q / 4)} h${m ? ' ' + m : ''}`;
+  R.setProperty('--n', n.toFixed(3)); R.setProperty('--c', n > .42 ? '#fff' : '#111');
+};
+$('h').oninput = maj; maj();
+}
+</script>
+</body>
+</html>

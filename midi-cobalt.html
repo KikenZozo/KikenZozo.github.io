@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Midi Cobalt, restaurant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--t:"Big Shoulders Display",Impact,sans-serif;--fond:#0a57aa;--encre:#fff;--k:#ffd84a;--kt:#0c2f5c;--trait:#ffffff80}
+h1,h2{font-weight:800;text-transform:uppercase}
+.large{background-image:url(img/citron-large.webp)}
+h1{font-size:clamp(90px,11.6vw,222px);line-height:.78;max-width:100%}
+.large p{font-size:19px}
+.carte{background:#ffd84a;color:#0c2f5c;--trait:#0c2f5c59;padding:clamp(56px,10vh,110px) var(--m);display:grid;grid-template-columns:1fr 1.5fr;gap:30px 6vw}
+h2{font-size:clamp(52px,6.4vw,112px);line-height:.84}
+.faits li{font-size:20px;font-weight:500}
+@media(max-width:860px){.carte{grid-template-columns:1fr}h1{font-size:33vw}.large .ph{object-position:84% 50%}}
+</style>
+</head>
+<body>
+<header class="h sur"><span></span><nav aria-label="Navigation"><a class="garde" href="#carte">La carte</a></nav></header>
+<main>
+<section class="large"><form class="dedans" id="resa"><h1 data-nom>Midi Cobalt</h1><p>Poisson, légumes, citron. Terrasse sur le port.</p>
+  <div class="choix" id="n" role="group" aria-label="Couverts"></div>
+  <div class="choix" id="c" role="group" aria-label="Heure"></div>
+  <button class="b" type="submit">Réserver ce soir</button><p id="r" role="status"></p></form><img class="ph" src="img/citron.webp" alt="Assiette de citrons et d'oranges sur un fond bleu"></section>
+<section class="carte" id="carte"><h2>La carte du jour</h2><ul class="faits"><li><span>Sardines grillées, citron confit</span><span class="num">14 €</span></li><li><span>Daurade entière, fenouil</span><span class="num">27 €</span></li><li><span>Aubergine, tomate, basilic</span><span class="num">18 €</span></li><li><span>Tarte au citron</span><span class="num">9 €</span></li></ul></section>
+</main>
+<footer class="pied"><span data-nom>Midi Cobalt</span><span>Site de démonstration. Entreprise imaginaire.</span></footer>
+<script src="commun.js"></script>
+<script src="retour.js"></script>
+<script>
+{
+let n = '2', h = '20 h 00';
+const bs = (l, d) => l.map(x => `<button type="button" class="num" data-v="${x}" aria-pressed="${x === d}">${x}</button>`).join('');
+$('n').innerHTML = bs(['1', '2', '3', '4', '5', '6'], n); $('c').innerHTML = bs(['19 h 30', '20 h 00', '20 h 30', '21 h 15'], h);
+choix('n', v => { n = v; $('r').textContent = ''; }); choix('c', v => { h = v; $('r').textContent = ''; });
+$('resa').onsubmit = e => { e.preventDefault(); $('r').textContent = `Table pour ${n} à ${h}. Démonstration : rien n'est réservé.`; };
+}
+</script>
+</body>
+</html>

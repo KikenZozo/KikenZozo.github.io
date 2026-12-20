@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pas à pas, escaliers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--x:Geist,system-ui,sans-serif;--fond:#f6f3ee;--encre:#2a2520;--k:#2a2520;--trait:#2a252033}
+h1,h2{font-weight:300;letter-spacing:-.05em}
+.large{height:min(576px,56vw);min-height:460px;background-image:url(img/escalier-large.webp);background-size:auto 100%;color:var(--encre);margin-top:72px}
+.large .dedans{padding-block:40px}
+h1{font-size:clamp(64px,8.4vw,150px);line-height:.9}
+.large p{font-size:19px;max-width:24em}
+.calc{padding:clamp(60px,11vh,120px) var(--m);display:grid;grid-template-columns:1fr 1.4fr;gap:34px 7vw;align-items:start}
+h2{font-size:clamp(34px,3.8vw,64px)}
+.calc label span{display:flex;justify-content:space-between}
+.calc dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+dt{font-size:15px}dd{font-size:clamp(26px,2.8vw,46px);font-weight:300;letter-spacing:-.04em}
+input[type=range]{appearance:none;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:currentColor}
+input[type=range]::-moz-range-track{height:2px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:#a9794a}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#a9794a;border:0}
+@media(max-width:1020px){.large{height:auto;min-height:0;margin-top:0}.large .dedans{padding-top:84px}}
+@media(max-width:860px){.calc{grid-template-columns:1fr}h1{font-size:19vw}.large .ph{object-position:100% 50%}}
+</style>
+</head>
+<body>
+<header class="h sur"><span></span><nav aria-label="Navigation"><a class="garde" href="#calcul">Calculer</a></nav></header>
+<main>
+<section class="large"><div class="dedans"><h1 data-nom>Pas à pas</h1><p>Escaliers suspendus en chêne, dessinés sur mesure et posés en deux jours.</p><a class="b" href="#calcul">Calculer mon escalier</a></div><img class="ph" src="img/escalier.webp" alt="Escalier contemporain en chêne à marches suspendues"></section>
+<section class="calc" id="calcul"><h2>Votre escalier</h2><div><label for="h"><span>Hauteur à monter <b class="num" id="h-o"></b></span><input type="range" id="h" min="220" max="360" step="5" value="270"></label>
+  <dl aria-live="polite"><div><dt>Marches</dt><dd class="num" id="m"></dd></div><div><dt>Hauteur d'une marche</dt><dd class="num" id="u"></dd></div><div><dt>Longueur au sol</dt><dd class="num" id="l"></dd></div></dl></div></section>
+</main>
+<footer class="pied"><span data-nom>Pas à pas</span><span>Site de démonstration. Entreprise imaginaire.</span></footer>
+<script src="commun.js"></script>
+<script src="retour.js"></script>
+<script>
+{
+/* Règle de Blondel : deux hauteurs et un giron font 63 cm */
+const f = (x, d) => x.toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const maj = () => { const H = +$('h').value, n = Math.round(H / 17.5), u = H / n, g = 63 - 2 * u; $('h-o').textContent = f(H / 100, 2) + ' m'; $('m').textContent = n - 1; $('u').textContent = f(u, 1) + ' cm'; $('l').textContent = f((n - 1) * g / 100, 2) + ' m'; };
+$('h').oninput = maj; maj();
+}
+</script>
+</body>
+</html>

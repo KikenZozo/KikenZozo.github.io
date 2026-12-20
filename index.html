@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Enzo Bouarab, développeur web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Création de sites web en 3 jours, partout en France et en Europe. Quinze styles à découvrir : restaurant, artisan, hôtel, avocat, boutique en ligne.">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:url" content="https://kikenzozo.github.io/">
+<meta property="og:title" content="Votre site web, en ligne en 3 jours"><meta property="og:description" content="Création de sites web en 3 jours, partout en France et en Europe. Quinze styles à découvrir : restaurant, artisan, hôtel, avocat, boutique en ligne.">
+<meta property="og:image" content="https://kikenzozo.github.io/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kikenzozo.github.io/"><link rel="icon" href="icone.png" type="image/png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--m:clamp(16px,2.2vw,42px);--gris:#a3a3a3;--trait:#ffffff2e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:#0a0a0a}
+body{margin:0;background:#0a0a0a;color:#f5f5f5;font:400 17px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{font-weight:500;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px var(--m);font-weight:500}
+.haut a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.haut nav{display:flex;gap:clamp(16px,2.2vw,36px)}
+.titre{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 60px;padding:10px var(--m) 20px}
+h1{font-size:clamp(38px,3.7vw,72px)}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #7a7a7a;border-radius:8px;background:#151515;font-weight:400}
+::placeholder{color:#9b9b9b;opacity:1}
+
+.mur{display:grid;grid-template-columns:repeat(5,1fr);gap:14px 14px;padding:0 var(--m)}
+.mur a{display:block;text-decoration:none;transition:opacity .3s}
+.mur img{display:block;width:100%;height:auto;aspect-ratio:1040/611;border-radius:6px;background:#1c1c1c}
+.mur span{display:flex;justify-content:space-between;gap:10px;padding:7px 2px 0;font-size:15px;line-height:1.35}
+.mur b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mur i{font-style:normal;color:var(--gris);white-space:nowrap}
+@media(hover:hover){.mur:hover a:not(:hover){opacity:.38}}
+
+section.s{padding:clamp(80px,14vh,160px) var(--m) 0}
+h2{font-size:clamp(36px,4.4vw,80px)}
+.offres{margin-top:clamp(30px,5vh,56px);border-bottom:1px solid var(--trait)}
+.offres button{width:100%;text-align:left;display:grid;grid-template-columns:1.1fr 1.5fr auto;gap:6px 4vw;align-items:baseline;padding:24px 0;border-top:1px solid var(--trait)}
+.offres button:hover h3{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+h3{font-size:clamp(24px,2.1vw,36px)}
+.offres p,.gris{color:#c2c2c2}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.contact{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 7vw;padding-bottom:clamp(80px,14vh,150px)!important}
+.g{display:grid;gap:18px;align-content:start;justify-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:7px;font-weight:500}
+.tout{grid-column:1/-1}
+textarea{min-height:120px;resize:vertical}
+.b{min-height:52px;padding:0 28px;border-radius:8px;background:#fff;color:#0a0a0a;font-weight:500}
+.b:hover{background:#dcdcdc}
+.l{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;font-weight:500}
+[aria-invalid=true]{border-color:#ff8f80}.err{color:#ff9d90;font-size:15px}
+#merci{display:grid;gap:16px;align-content:start;justify-items:start}
+footer{border-top:1px solid var(--trait);padding:24px var(--m) 30px;font-size:15px;color:#c2c2c2;display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between}
+footer a,summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+details{width:100%}details p{max-width:52em;margin-bottom:10px}
+
+@media(max-width:1180px){.mur{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}.offres button{grid-template-columns:1fr auto}.offres p{grid-column:1/-1;grid-row:2}}
+@media(max-width:640px){
+ .mur{grid-template-columns:1fr 1fr;gap:14px 10px}
+ .mur li:first-child{grid-column:1/-1}
+ .mur span{flex-direction:column;gap:0;font-size:14px}
+ .haut .opt{display:none}
+ form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<header class="haut"><a href="#styles">Enzo Bouarab, développeur web</a><nav aria-label="Navigation"><a class="opt" href="#styles">Styles</a><a class="opt" href="#offres">Offres</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="styles">
+  <div class="titre"><h1>Votre site web, en ligne en 3 jours</h1></div>
+  <ul class="mur" id="mur"></ul>
+</section>
+
+<section class="s" id="offres"><h2>Trois façons de travailler</h2>
+  <div class="offres">
+    <button type="button" data-type="Site neuf"><h3>Site neuf</h3><p>De une à cinq pages, textes compris, adapté au téléphone.</p><span class="num">3 jours</span></button>
+    <button type="button" data-type="Refonte"><h3>Refonte</h3><p>Votre site actuel redessiné, plus rapide et bien préparé pour Google.</p><span class="num">3 jours</span></button>
+    <button type="button" data-type="Outil sur mesure"><h3>Outil sur mesure</h3><p>Réservation, boutique en ligne, devis ou suivi de commandes.</p><span class="num">1 à 5 jours</span></button>
+  </div>
+</section>
+
+<section class="s contact" id="contact">
+  <div class="g"><h2>Parlons de votre site</h2><p class="gris">Je réponds sous 24&nbsp;h et le premier échange est gratuit. Je travaille à distance, partout en France et en Europe.</p><p id="dispo">Disponible cette semaine.</p><button class="l" type="button" id="copier">Copier mon e-mail</button><a class="l" id="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a></div>
+  <div>
+    <form id="form" novalidate>
+      <label>Nom<input id="f-nom" name="nom" autocomplete="name"></label>
+      <label>Entreprise<input id="f-ent" name="entreprise" autocomplete="organization"></label>
+      <label>E-mail<input id="f-mail" name="email" type="email" autocomplete="email"></label>
+      <label>Type de projet<select id="f-type" name="type"><option>Site neuf</option><option>Refonte</option><option>Outil sur mesure</option><option>Je ne sais pas encore</option></select></label>
+      <label class="tout">Style qui vous plaît<select id="f-style" name="style"><option>Pas encore choisi</option></select></label>
+      <label class="tout">Votre projet<textarea id="f-desc" name="description"></textarea></label>
+      <button class="b tout" type="submit">Envoyer ma demande</button>
+    </form>
+    <div id="merci" hidden tabindex="-1"><h3 id="m-t"></h3><p id="m-p"></p><button class="b" type="button" id="m-copie">Copier le message</button><button class="l" type="button" id="m-retour">Modifier ma demande</button></div>
+  </div>
+</section>
+</main>
+<footer><p>Développeur web freelance, 3 ans d'expérience, basé dans le Var.</p><a id="mail"></a>
+  <details><summary>Mentions légales</summary><p>Les entreprises présentées sont imaginaires : ces sites sont des créations d'Enzo Bouarab, rien n'y est à vendre ni à réserver.</p><p>Outils habituels : Next.js, React, TypeScript, Tailwind CSS, Node.js, Supabase et Vercel.</p><p>Éditeur et directeur de la publication : Enzo Bouarab, entrepreneur individuel. SIRET : <span data-c="siret"></span>. Adresse : <span data-c="adresse"></span>. Hébergeur : <span data-c="hebergeur"></span>.</p><p>Aucun cookie de suivi. Les données du formulaire servent uniquement à vous répondre. Google Fonts, qui fournit les polices, et l'hébergeur reçoivent votre adresse IP.</p></details>
+</footer>
+
+<script>
+/* Réglages */
+const CONFIG = {
+  email: 'enzo.bouarab1@gmail.com',
+  linkedin: '',          // adresse de ton profil. Vide = lien masqué
+  disponible: true,      // false retire « Disponible cette semaine »
+  siret: '134 452 176 00016',
+  adresse: '335 chemin du Resty, 83470 Saint-Maximin-la-Sainte-Baume',
+  hebergeur: 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis',
+  envoi: ''              // service de formulaire (Formspree…). Vide = ouvre la messagerie du visiteur
+};
+/* Les styles, dans l'ordre d'affichage : page, vignette, nom, métier */
+const STYLES = [
+  ['bastide.html', 'bastide', 'Bastide Séraphine', 'Hôtel'],
+  ['demo/restaurant/index.html', 'restaurant', 'Maison Braise', 'Restaurant'],
+  ['ligne-sud.html', 'ligne-sud', 'Ligne Sud', 'Architectes'],
+  ['corvane.html', 'corvane', 'Atelier Corvane', 'Bottier'],
+  ['demo/coach/index.html', 'coach', 'Studio Fracas', 'Coach sportif'],
+  ['mesange.html', 'mesange', 'Bleu Mésange', 'Porcelaine'],
+  ['midi-cobalt.html', 'midi-cobalt', 'Midi Cobalt', 'Restaurant'],
+  ['demo/avocate/index.html', 'avocate', 'Claire Montval', 'Avocate'],
+  ['premiere-presse.html', 'premiere-presse', 'Première Presse', "Huile d'olive"],
+  ['demo/couvreur/index.html', 'couvreur', 'Toitures Delmas', 'Couvreur'],
+  ['valombre.html', 'valombre', 'Charpentes Valombre', 'Charpentier'],
+  ['demo/fleuriste/index.html', 'fleuriste', 'Pivoine et Persil', 'Fleuriste'],
+  ['pas-a-pas.html', 'pas-a-pas', 'Pas à pas', 'Escaliers'],
+  ['trois-terres.html', 'trois-terres', 'Trois Terres', 'Céramiste'],
+  ['demo/startup/index.html', 'startup', 'Calepa', 'Logiciel']
+];
+{
+const $ = i => document.getElementById(i), calme = matchMedia('(prefers-reduced-motion: reduce)');
+$('mur').innerHTML = STYLES.map(([page, img, nom, metier]) => `<li><a href="${page}"><img src="vues/${img}.webp" width="1040" height="611" alt=""><span><b>${nom}</b><i>${metier}</i></span></a></li>`).join('');
+$('f-style').insertAdjacentHTML('beforeend', STYLES.map(s => `<option>${s[2]}</option>`).join(''));
+$('linkedin').href = CONFIG.linkedin || '#'; $('linkedin').hidden = !CONFIG.linkedin; $('dispo').hidden = !CONFIG.disponible;
+$('mail').href = 'mailto:' + CONFIG.email; $('mail').textContent = CONFIG.email;
+document.querySelectorAll('[data-c]').forEach(e => e.textContent = CONFIG[e.dataset.c]);
+
+
+document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => { $('f-type').value = b.dataset.type; $('contact').scrollIntoView({behavior: calme.matches ? 'auto' : 'smooth'}); $('f-nom').focus({preventScroll: true}); });
+const copie = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
+$('copier').onclick = async () => { $('copier').textContent = await copie(CONFIG.email) ? 'Adresse copiée' : CONFIG.email; setTimeout(() => $('copier').textContent = 'Copier mon e-mail', 4000); };
+
+const F = $('form'), REQ = {nom: 'Indiquez votre nom.', email: 'Indiquez votre e-mail.', description: 'Décrivez votre projet en une phrase au moins.'};
+let message = '';
+const verifie = k => {
+  const c = F.elements[k], v = c.value.trim(), m = !v ? REQ[k] : k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Cette adresse semble incomplète. Exemple : nom@entreprise.fr' : '';
+  let e = $(c.id + '-err'); if (!e) { e = document.createElement('span'); e.className = 'err'; e.id = c.id + '-err'; c.after(e); }
+  e.textContent = m; e.hidden = !m; c.setAttribute('aria-invalid', !!m); if (m) c.setAttribute('aria-describedby', e.id); else c.removeAttribute('aria-describedby');
+  return !m;
+};
+for (const k in REQ) F.elements[k].addEventListener('input', () => { if (F.elements[k].getAttribute('aria-invalid') === 'true') verifie(k); });
+F.onsubmit = async e => {
+  e.preventDefault();
+  const faux = Object.keys(REQ).filter(k => !verifie(k)); if (faux.length) return F.elements[faux[0]].focus();
+  const d = Object.fromEntries(new FormData(F)), sujet = `${d.type} : ${d.entreprise || d.nom}`;
+  message = `Nom : ${d.nom}\nEntreprise : ${d.entreprise || 'non précisée'}\nE-mail : ${d.email}\nProjet : ${d.type}\nStyle : ${d.style}\n\n${d.description}`;
+  let ok = false;
+  if (CONFIG.envoi) { try { ok = (await fetch(CONFIG.envoi, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(d)})).ok; } catch {} }
+  if (!ok) { const a = document.createElement('a'); a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(message)}`; a.click(); }
+  $('m-t').textContent = ok ? "Merci, c'est envoyé" : 'Votre message est prêt';
+  $('m-p').textContent = ok ? 'Je vous réponds sous 24 h.' : `Il s'ouvre dans votre messagerie : il reste à cliquer sur Envoyer. Si rien ne s'ouvre, copiez-le et envoyez-le à ${CONFIG.email}.`;
+  $('m-copie').hidden = ok; F.hidden = true; $('merci').hidden = false; $('merci').focus();
+};
+$('m-copie').onclick = async () => { $('m-copie').textContent = await copie(message) ? 'Message copié' : 'Copie impossible ici'; setTimeout(() => $('m-copie').textContent = 'Copier le message', 3000); };
+$('m-retour').onclick = () => { $('merci').hidden = true; F.hidden = false; $('f-nom').focus(); };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atelier Corvane, bottier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--t:"Libre Caslon Display",Georgia,serif;--fond:#17100b;--encre:#f3e9dd;--k:#a9622f;--trait:#ffffff33}
+.hero{position:relative;height:min(100svh,860px);min-height:600px;overflow:hidden}
+.hero img{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(82vw,1344px);aspect-ratio:16/9;object-fit:cover;-webkit-mask:linear-gradient(90deg,#0000 2%,#000 34%),linear-gradient(0deg,#0000,#000 16% 84%,#0000);mask:linear-gradient(90deg,#0000 2%,#000 34%),linear-gradient(0deg,#0000,#000 16% 84%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero div{position:absolute;left:var(--m);bottom:clamp(40px,9svh,90px);max-width:46vw}
+h1{font-size:clamp(64px,9.4vw,180px);line-height:.88}
+.hero p{margin-top:26px;font-size:19px;max-width:24em}
+.essai{background:#ece3d5;color:#2b170b;--trait:#2b170b40;--k:#5d2e14}
+.pile{position:relative;max-width:1344px;aspect-ratio:16/9}
+.pile img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.pile .on{opacity:1}
+.cuir{padding:clamp(70px,12vh,130px) 0}
+@media(max-width:860px){.hero{height:auto;min-height:0;padding-top:72px}.hero img{position:static;transform:none;width:100%;aspect-ratio:4/3;object-position:62% 50%;-webkit-mask:linear-gradient(0deg,#0000,#000 30%);mask:linear-gradient(0deg,#0000,#000 30%)}.hero div{position:relative;max-width:none;bottom:0;margin-top:-50px;padding:0 var(--m) 50px 0}h1{font-size:19vw}.pile{aspect-ratio:4/3}.pile img{object-position:48% 50%}}
+</style>
+</head>
+<body>
+<header class="h sur"><span></span><nav aria-label="Navigation"><a href="#modeles">Modèles</a><a href="#atelier">L'atelier</a><button type="button" data-panier>Panier (<span data-nb>0</span>)</button></nav></header>
+<main>
+<section class="hero"><img src="img/mains.webp" alt="Mains d'un artisan cousant la semelle d'une chaussure en cuir"><div><h1 data-nom>Atelier Corvane</h1><p>Chaussures cousues main. Quarante heures de travail par paire.</p></div></section>
+<section class="duo essai" id="modeles">
+  <div class="pile" id="pile" style="padding:0"><img class="on" src="img/derby.webp" alt="Derby en cuir fauve" data-s="derby"><img src="img/bottine.webp" alt="Bottine lacée en cuir brun" data-s="bottine"><img src="img/mocassin.webp" alt="Mocassin en cuir châtaigne" data-s="mocassin"></div>
+  <div><h2 id="nom">Le derby</h2><p id="desc"></p>
+    <div class="choix" id="m" role="group" aria-label="Modèle"><button type="button" data-v="derby" aria-pressed="true">Derby</button><button type="button" data-v="bottine" aria-pressed="false">Bottine</button><button type="button" data-v="mocassin" aria-pressed="false">Mocassin</button></div>
+    <div class="choix" id="p" role="group" aria-label="Pointure"></div>
+    <p class="prix num" id="prix"></p><button class="b" type="button" id="ok">Ajouter au panier</button></div>
+</section>
+<section class="duo inv cuir" id="atelier"><div><h2>L'atelier</h2><p>Cuir tanné aux plantes, semelle cousue, ressemelage possible à vie. Les essayages se font sur rendez-vous.</p></div><img class="ph" src="img/atelier.webp" alt="Établi de cordonnier devant une grande fenêtre" loading="lazy"></section>
+<section class="duo"><img class="ph" src="img/etabli.webp" alt="Outils de cordonnier et cuirs vus du dessus" loading="lazy"><div><h2>Réparations</h2><ul class="faits"><li><span>Talons</span><span class="num">25 €</span></li><li><span>Ressemelage cuir</span><span class="num">95 €</span></li><li><span>Délai</span><span>Deux semaines</span></li></ul></div></section>
+</main>
+<footer class="pied"><span data-nom>Atelier Corvane</span><span>Site de démonstration. Entreprise imaginaire.</span></footer>
+<script src="commun.js"></script>
+<script src="retour.js"></script>
+<script>
+{
+let modele = 'derby', pointure = '42';
+const D = {derby: 'Veau fauve, cinq œillets, semelle cuir.', bottine: 'Veau brun, sept œillets, semelle cuir et gomme.', mocassin: 'Veau châtaigne, sans doublure, semelle souple.'};
+$('p').innerHTML = [40, 41, 42, 43, 44, 45].map(x => `<button type="button" class="num" data-v="${x}" aria-pressed="${x === 42}">${x}</button>`).join('');
+const maj = () => { $('nom').textContent = CATALOGUE[modele][0]; $('desc').textContent = D[modele]; $('prix').textContent = eur(CATALOGUE[modele][1]); $$('#pile img').forEach(i => { const on = i.dataset.s === modele; i.classList.toggle('on', on); i.setAttribute('aria-hidden', !on); }); };
+choix('m', v => { modele = v; maj(); }); choix('p', v => pointure = v);
+$('ok').onclick = () => ajoute(`${modele}|${pointure}`); maj();
+}
+</script>
+</body>
+</html>

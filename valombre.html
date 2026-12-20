@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Charpentes Valombre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--t:"Tenor Sans",Verdana,sans-serif;--fond:#ece5da;--encre:#33241a;--k:#33241a;--trait:#33241a40}
+h1{font-size:8.6vw;padding:min(3svh,30px) var(--m) min(4svh,40px);white-space:nowrap;letter-spacing:-.02em}
+input[type=range]{appearance:none;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:currentColor}
+input[type=range]::-moz-range-track{height:2px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:#33241a}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#33241a;border:0}
+.esti{width:100%;display:grid;gap:16px}
+.esti label span{display:flex;justify-content:space-between}
+.esti output{white-space:normal;font-size:clamp(24px,1.9vw,36px);font-family:var(--t);line-height:1.1}
+#detail{padding-top:clamp(70px,12vh,130px)}
+@media(max-width:860px){h1{white-space:normal;font-size:14vw}}
+</style>
+</head>
+<body>
+<header class="h"><span></span><nav aria-label="Navigation"><a href="#detail">Savoir-faire</a><a class="garde" href="#prix">Estimer un prix</a></nav></header>
+<main>
+<h1 data-nom>Charpentes Valombre</h1>
+<section class="duo"><img class="ph" src="img/charpente.webp" alt="Grande charpente en chêne dans une grange en pierre">
+  <div id="prix"><h2>Estimer un prix</h2>
+    <div class="choix" id="t" role="group" aria-label="Type de travaux"><button type="button" data-v="420" aria-pressed="true">Neuf</button><button type="button" data-v="310" aria-pressed="false">Rénovation</button><button type="button" data-v="240" aria-pressed="false">Abri</button></div>
+    <div class="esti"><label for="s"><span>Surface au sol <b class="num" id="s-o"></b></span><input type="range" id="s" min="20" max="240" step="5" value="90"></label><output id="r" class="num" for="s"></output></div>
+    <p>Fourniture, taille et pose. Le devis exact suit la visite.</p></div></section>
+<section class="duo inv" id="detail"><div><h2>Assemblage à tenon et mortaise</h2><p>Sans vis ni plaque métallique. Le chêne vient de forêts françaises et sèche deux ans avant la taille.</p><ul class="faits"><li><span>Garantie</span><span>Décennale</span></li><li><span>Pose</span><span>Trois à dix jours</span></li></ul></div><img class="ph" src="img/assemblage.webp" alt="Assemblage en chêne chevillé, copeaux et ciseau à bois" loading="lazy"></section>
+</main>
+<footer class="pied"><span data-nom>Charpentes Valombre</span><span>Site de démonstration. Entreprise et tarifs imaginaires.</span></footer>
+<script src="commun.js"></script>
+<script src="retour.js"></script>
+<script>
+{
+let taux = 420;
+const maj = () => { const s = +$('s').value, c = s * taux, a = x => Math.round(x / 500) * 500; $('s-o').textContent = s + ' m²'; $('r').textContent = `${eur(a(c * .88))} à ${eur(a(c * 1.15))}`; };
+$('s').oninput = maj; choix('t', v => { taux = +v; maj(); }); maj();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo site couvreur</title>
+<meta name="description" content="Exemple de site pour un artisan couvreur : réparation de fuite, réfection de toiture, démoussage et gouttières.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap">
+<style>
+/* Couleurs à changer pour chaque client */
+:root{color-scheme:light;--sky:#a9dcf3;--tile:#d9542b;--deep:#1c2f3d;--soft:#e4f3fa;--ink:#1c2f3d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px)}
+h2{font-size:clamp(29px,4vw,44px)}
+h3{font-size:20px;margin:0 0 4px}
+p{margin:0}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,84px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.demo{background:var(--deep);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:6px;border:2px solid var(--deep);background:var(--deep);color:#fff;font:600 17px/1.2 Archivo,"Segoe UI",Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--deep)}
+.btn:hover{background:#2d485b;color:#fff}
+:focus-visible{outline:3px solid var(--tile);outline-offset:3px}
+
+.hero{position:relative;background:var(--sky);display:flex;flex-direction:column;min-height:min(820px,94vh);overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1180px,100% - max(10vw,36px));margin:0 auto;padding:18px 0;position:relative;z-index:1}
+.logo{font-weight:800;font-stretch:112%;font-size:21px;text-decoration:none}
+.top nav{display:flex;gap:26px}
+.top nav a{text-decoration:none;font-weight:600;padding:10px 0}
+.top nav a:hover{text-decoration:underline}
+.say{position:relative;z-index:1;text-align:center;padding:clamp(16px,3vw,36px) 18px 0;max-width:860px;margin:0 auto}
+.say p{margin:16px auto 22px;max-width:52ch;font-size:19px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.roof{flex:1;min-height:300px;margin-top:8px;display:block;width:100%}
+
+.serv{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px)}
+.serv ul{list-style:none;margin:0;padding:0}
+.serv li{padding:20px 0;border-top:2px solid var(--deep)}
+.serv li:last-child{border-bottom:2px solid var(--deep)}
+
+.moss{background:var(--deep);color:#fff}
+.moss .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:center}
+.moss p{margin-top:16px}
+.cmp{--x:50%;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/2}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .av{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.cmp i::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;color:var(--deep);font:600 22px/46px Arial,sans-serif;text-align:center}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2}
+.cmp:focus-within{outline:3px solid #fff;outline-offset:3px}
+.cmp b{position:absolute;bottom:12px;background:#fff;color:var(--deep);font-size:15px;padding:4px 12px;border-radius:4px}
+.cmp b:first-of-type{left:12px}.cmp b:last-of-type{right:12px}
+
+.zone{background:var(--soft)}
+.zone .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.zone p{margin-top:14px;max-width:48ch}
+ol{margin:18px 0 0;padding-left:1.3em}
+ol li{padding:5px 0 5px 4px}
+ol li::marker{font-weight:800;color:var(--tile)}
+
+.devis{background:#bd421c;color:#fff}
+.devis .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.devis p{margin-top:14px;font-size:18px;font-weight:600}
+.big{display:inline-block;margin-top:14px;font-weight:800;font-size:clamp(28px,4vw,42px);text-decoration:none;white-space:nowrap}
+form{background:#fff;color:var(--ink);padding:clamp(20px,3vw,32px);border-radius:8px;display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:5px}
+input,select,textarea{font:400 16px/1.4 Archivo,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #71828f;border-radius:5px;padding:11px 12px;min-height:48px;width:100%}
+#ok{font-size:16px;margin:0}
+footer{background:var(--deep);color:#dbe7ee;font-size:15px}
+footer .in{display:grid;gap:10px}
+summary{cursor:pointer;min-height:44px;padding:10px 0}
+.call{display:none}
+@media(max-width:800px){
+  .top nav{display:none}
+  .serv,.moss .in,.zone .in,.devis .in{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:640px}
+  .say .acts .btn{flex:1 1 220px}
+  .call{display:flex;position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #c5d3dc}
+  .call .btn{flex:1;color:#fff;background:#bd421c;border-color:#bd421c}
+  footer{padding-bottom:110px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration : entreprise, coordonnées et communes fictives</div>
+
+<header class="hero">
+  <div class="top">
+    <a class="logo" href="#" data-nom>Toitures Delmas</a>
+    <nav aria-label="Navigation principale"><a href="#services">Services</a><a href="#avant-apres">Avant / après</a><a href="#zone">Zone</a><a href="#devis">Devis</a></nav>
+  </div>
+  <div class="say">
+    <h1>Une fuite&nbsp;?<br>On monte voir.</h1>
+    <p>Couvreur à <span data-ville>Valombre</span> : réparation, rénovation et entretien de votre toiture. Le devis est gratuit.</p>
+    <div class="acts"><a class="btn" data-tel href="tel:+33465710012"><span>Appeler le&nbsp;<span data-num>04 65 71 00 12</span></span></a><a class="btn alt" href="#devis">Demander un devis</a></div>
+  </div>
+  <svg class="roof" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Toit en tuiles avec cheminée, fenêtre de toit et échelle">
+    <defs>
+      <pattern id="t" width="48" height="48" patternUnits="userSpaceOnUse">
+        <rect width="48" height="48" fill="#a93a18"/>
+        <path d="M1 0h46v10a23 13 0 0 1-46 0z" fill="#e0603a"/><path d="M1 0h46v5H1z" fill="#c74a24"/>
+        <path d="M-23 24h46v10a23 13 0 0 1-46 0zM25 24h46v10a23 13 0 0 1-46 0z" fill="#d9542b"/><path d="M-23 24h46v5h-46zM25 24h46v5H25z" fill="#bf4520"/>
+      </pattern>
+      <linearGradient id="g" x2="1" y2="1"><stop stop-color="#eaf8ff"/><stop offset="1" stop-color="#6db7da"/></linearGradient>
+    </defs>
+    <path d="M0 230c120-70 230-60 330-10s190 40 300-10 230-60 330 0 170 40 240 10v240H0z" fill="#8fcbe6"/>
+    <path d="M0 300c160-60 260-20 400 0s260-50 420-20 260 10 380-20v200H0z" fill="#6fb3d2"/>
+    <g><path d="M760 40h110v140H760z" fill="#f4e9e2"/><path d="M836 40h34v140h-34z" fill="#d5c3b8"/><path d="M748 28h134v20H748z" fill="#1c2f3d"/><path d="M778 4h24v24h-24zM826 4h24v24h-24z" fill="#b04320"/></g>
+    <path d="M190 130h820l210 340H-20z" fill="url(#t)"/>
+    <path d="M870 130h140l210 340H930z" fill="#1c2f3d" opacity=".16"/>
+    <path d="M172 112h856a12 12 0 0 1 0 26H172a12 12 0 0 1 0-26z" fill="#8f2f12"/><path d="M172 112h856v8H172z" fill="#ef7a54"/>
+    <path d="M870 138l50 90h-110l-50-90z" fill="#1c2f3d" opacity=".22"/>
+    <path d="M318 206h156l10 136H302z" fill="#1c2f3d"/><path d="M332 218h128l8 112H318z" fill="url(#g)"/><path d="M350 218h34l-30 112h-30z" fill="#fff" opacity=".5"/>
+    <g stroke-linecap="round" fill="none"><path d="M610 120l22 350M676 120l22 350" stroke="#1c2f3d" stroke-width="10" opacity=".25"/><path d="M590 84l14 390M656 84l14 390M592 130h64M594 180h64M596 230h64M598 280h64M600 330h64M602 380h64M604 430h64" stroke="#ffd23f" stroke-width="10"/></g>
+  </svg>
+</header>
+
+<main>
+<section class="band" id="services"><div class="in serv">
+  <h2>Ce que nous faisons sur votre toit</h2>
+  <ul>
+    <li><h3>Réparation de fuite</h3><p>Recherche de l'origine, remplacement des tuiles cassées, reprise de l'étanchéité.</p></li>
+    <li><h3>Rénovation de toiture</h3><p>Dépose de l'ancienne couverture, contrôle de la charpente, pose de tuiles ou d'ardoises.</p></li>
+    <li><h3>Démoussage et entretien</h3><p>Nettoyage, traitement anti-mousse et vérification des points fragiles.</p></li>
+    <li><h3>Gouttières et zinguerie</h3><p>Pose, réparation et nettoyage des gouttières, des descentes et des rives.</p></li>
+  </ul>
+</div></section>
+
+<section class="band moss" id="avant-apres"><div class="in">
+  <div class="cmp" id="cmp">
+    <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h600v400H0z" fill="url(#t)"/></svg>
+    <svg class="av" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h600v400H0z" fill="url(#t)"/><path d="M0 0h600v400H0z" fill="#39402f" opacity=".58"/><g id="mousse"></g></svg>
+    <i></i><b>Avant</b><b>Après</b>
+    <input id="curseur" type="range" min="3" max="97" value="50" aria-label="Comparer le toit avant et après démoussage">
+  </div>
+  <div><h2>Un toit démoussé, ça change tout</h2><p>La mousse retient l'eau et abîme les tuiles. Faites glisser le curseur pour voir la différence après un nettoyage.</p></div>
+</div></section>
+
+<section class="band zone" id="zone"><div class="in">
+  <div><h2>Autour de <span data-ville>Valombre</span></h2><p>Nous nous déplaçons dans un rayon de 30&nbsp;km&nbsp;: Saint-Aubrac, Les Tilleuls, Montferrel, Pont-la-Rive et les communes voisines.</p></div>
+  <div><h2>Simple du début à la fin</h2><ol><li>Vous décrivez le problème par téléphone ou par formulaire.</li><li>Nous venons voir le toit sur place.</li><li>Vous recevez un devis détaillé et gratuit.</li><li>Nous réalisons les travaux et nettoyons le chantier.</li></ol></div>
+</div></section>
+
+<section class="band devis" id="devis"><div class="in">
+  <div><h2>Parlons de votre toiture</h2><p>Pour une urgence, le plus rapide est d'appeler.</p><a class="big" data-tel href="tel:+33465710012"><span data-num>04 65 71 00 12</span></a></div>
+  <form id="f">
+    <label for="nom">Votre nom<input id="nom" name="nom" autocomplete="name" required></label>
+    <label for="tel">Votre téléphone<input id="tel" name="tel" type="tel" autocomplete="tel" required></label>
+    <label for="besoin">Votre besoin<select id="besoin" name="besoin"><option>Réparation de fuite</option><option>Rénovation de toiture</option><option>Démoussage et entretien</option><option>Gouttières et zinguerie</option></select></label>
+    <label for="msg">Précisions<textarea id="msg" name="msg" rows="3"></textarea></label>
+    <button class="btn" type="submit">Demander un devis gratuit</button>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <strong data-nom>Toitures Delmas</strong>
+  <details><summary>Mentions légales</summary><p>Site de démonstration. Sur un vrai site, cette partie indique l'identité de l'entreprise, son SIRET, son assurance décennale, l'hébergeur et l'usage des données du formulaire.</p></details>
+</div></footer>
+<div class="call"><a class="btn" data-tel href="tel:+33465710012">Appeler maintenant</a></div>
+
+<script>
+{
+  // Maquette personnalisée : ?nom=Durand Toiture&ville=Lyon&tel=04 65 71 00 12
+  const q = new URLSearchParams(location.search);
+  const set = (s, v) => document.querySelectorAll(s).forEach(e => e.textContent = v);
+  if (q.get('nom')) set('[data-nom]', q.get('nom'));
+  if (q.get('ville')) set('[data-ville]', q.get('ville'));
+  if (q.get('tel')) {
+    set('[data-num]', q.get('tel'));
+    document.querySelectorAll('[data-tel]').forEach(a => a.href = 'tel:' + q.get('tel').replace(/[^\d+]/g, ''));
+  }
+  if (q.get('nom')) set('.demo', 'Maquette de démonstration : proposition non officielle');
+
+  // Plaques de mousse, toujours au même endroit
+  let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  document.getElementById('mousse').innerHTML = Array.from({length: 46}, () => {
+    const x = r() * 600, y = Math.round(r() * 16) * 24 + 20, w = 14 + r() * 34;
+    return `<ellipse cx="${x}" cy="${y + 4}" rx="${w}" ry="${w * .36}" fill="#26331c"/><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * .34}" fill="${r() > .5 ? '#6f8f3a' : '#87a548'}"/>`;
+  }).join('');
+
+  const c = document.getElementById('curseur');
+  c.addEventListener('input', () => document.getElementById('cmp').style.setProperty('--x', c.value + '%'));
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('ok').textContent = "Démonstration : rien n'a été envoyé. Sur le vrai site, l'artisan reçoit cette demande par e-mail.";
+  });
+}
+</script>
+<script src="../../retour.js"></script>
+</body>
+</html>

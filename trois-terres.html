@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Trois Terres, céramique</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Syne:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--t:Syne,sans-serif;--fond:#d99c89;--encre:#3d1309;--k:#3d1309;--trait:#3d130966}
+h1,h2{font-weight:700;letter-spacing:-.04em}
+.large{background-image:linear-gradient(90deg,#e7b3a2b3,#e7b3a200 46%),url(img/ceramique-large.webp);background-size:100% 100%,auto 100%;color:var(--encre)}
+h1{font-size:clamp(50px,6.2vw,118px);line-height:.88}
+.large p{font-size:19px;max-width:24em}
+.b{border-radius:14px}.choix button{border-radius:14px}
+.infos{background:#f8ece6;padding:clamp(56px,10vh,110px) var(--m);display:grid;grid-template-columns:1fr 1.4fr;gap:30px 7vw}
+.infos h2{font-size:clamp(34px,4.2vw,72px)}
+@media(max-width:860px){.infos{grid-template-columns:1fr}h1{font-size:17vw}.large .ph{object-position:86% 50%}}
+</style>
+</head>
+<body>
+<header class="h" style="background:#f8ece6"><span></span><nav aria-label="Navigation"><a href="#cours">Les cours</a><button type="button" data-panier>Panier (<span data-nb>0</span>)</button></nav></header>
+<main>
+<section class="large"><div class="dedans"><h1 data-nom>Trois Terres</h1><p>Céramique tournée à la main. Pièces uniques et cours le week-end.</p>
+  <div class="choix" id="j" role="group" aria-label="Pièce"><button type="button" data-v="jarre-blanche" aria-pressed="false">Blanche</button><button type="button" data-v="jarre-bleue" aria-pressed="true">Bleue</button><button type="button" data-v="jarre-terre" aria-pressed="false">Terre cuite</button></div>
+  <p class="prix num" id="prix"></p><button class="b" type="button" id="ok">Ajouter au panier</button></div><img class="ph" src="img/ceramique.webp" alt="Trois jarres, blanche, bleue et terre cuite, sur des marches roses"></section>
+<section class="infos" id="cours"><h2>Les cours</h2><ul class="faits"><li><span>Découverte du tour, 2 h</span><span class="num">45 €</span></li><li><span>Émaillage, 2 h</span><span class="num">50 €</span></li><li><span>Week-end complet</span><span class="num">210 €</span></li></ul></section>
+</main>
+<footer class="pied" style="background:#f8ece6"><span data-nom>Trois Terres</span><span>Site de démonstration. Entreprise imaginaire.</span></footer>
+<script src="commun.js"></script>
+<script src="retour.js"></script>
+<script>
+{
+let j = 'jarre-bleue';
+const maj = () => $('prix').textContent = eur(CATALOGUE[j][1]);
+choix('j', v => { j = v; maj(); }); $('ok').onclick = () => ajoute(j); maj();
+}
+</script>
+</body>
+</html>
